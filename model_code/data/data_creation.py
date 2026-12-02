@@ -20,7 +20,7 @@ u0 = [1.0, 0.0, 0.0] #initial condition
 tspan = (0.0, 100.0) #timespan
 p = (10.0, 28.0, 7/3) #parameters
 lorenz_prob = ode.ODEProblem(lorenz, u0, tspan, p)
-lorenz_sol = ode.solve(lorenz_prob, ode.Vern9())
+lorenz_sol = ode.solve(lorenz_prob, ode.Tsit5(), saveat = 0.01)
 
 lorenz_time_array = np.asarray(lorenz_sol.t)
 lorenz_state_array = np.asarray(ode.transpose(ode.stack(lorenz_sol.u)))
