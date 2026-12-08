@@ -15,7 +15,7 @@ def lorenz(u, p, t):
     du = [dx, dy, dz]
     return du
 
-#solve lorenz using RK4
+#solve lorenz using Tsit5
 u0 = [1.0, 0.0, 0.0] #initial condition
 tspan = (0.0, 100.0) #timespan
 p = (10.0, 28.0, 7/3) #parameters
