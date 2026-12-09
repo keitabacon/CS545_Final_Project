@@ -22,13 +22,13 @@
 \maketitle
 
 \section{Introduction}
-Often it can be difficult, if not impossible, to find an analytic form for the vector field $\mathbf{f}$ of a dynamical system $\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x})$ that represents a complex phenomenon to suitable precision. This becomes more challenging when the underlying system is chaotic and/or when the data is noisy. Therefore, in the last few years, there have been multiple algorithms developed to learn the vector field of the underlying dynamical system hidden in an observed time series. The method we will focus on in this paper is the method of Neural ODEs, introduced in 2018 by Chen et al. 
+Often it can be difficult, if not impossible, to find an analytic form for the vector field $\mathbf{f}$ of a dynamical system $\dot{\mathbf{x}}=\mathbf{f}(t,\mathbf{x})$ that represents a complex phenomenon to suitable precision. This becomes more challenging when the underlying system is chaotic and/or when the data is noisy. Therefore, in the last few years, there have been multiple algorithms developed to learn the vector field of the underlying dynamical system hidden in an observed time series. The method we will focus on in this paper is the method of Neural ODEs, introduced in 2018 by Chen et al. 
 
-Typically, iterating through hidden layers $\{\mathbf{h}_t\}_{t=1}^T$ has the form
-\[\mathbf{h}_{t+1}=\mathbf{h}_t+f(t, \theta_t),\]
+In a Residual Neural Network, updates on hidden layers $\{\mathbf{h}_t\}_{t=1}^T$ has the form
+\[\mathbf{h}_{t+1}=\mathbf{h}_t+f(\mathbf{h}_t, \theta_t),\]
 where $f$ is the objective function, and $\theta_t$ are the objective parameters. The updates are discrete, rather than continuous here. One may observe that this looks very close to a forward Euler integration. Neural ODEs aim to capitalize on this obervation by training the continuous analogue
 \[\frac{d\mathbf{h}(t)}{dt}=f(t, \mathbf{h}(t), \theta_t),\]
-where $\mathbf{h}(t)$ is the hidden layers. 
+where $\mathbf{h}(t)$ is the continuously defined hidden layer. 
 
 As we shall see, neural ODEs can be thought of as a continuous extension of a typical neural network, and are often used to learn the dynamics of a system given its time series.
 
