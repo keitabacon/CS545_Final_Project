@@ -1,8 +1,8 @@
-PWD /Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/CS545_Final_Project/report
+PWD /Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report
 INPUT /usr/local/texlive/2025/texmf.cnf
 INPUT /usr/local/texlive/2025/texmf-dist/web2c/texmf.cnf
 INPUT /usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt
-INPUT /Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/CS545_Final_Project/report/report.tex
+INPUT /Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex
 OUTPUT report.log
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/article.cls
 INPUT /usr/local/texlive/2025/texmf-dist/tex/latex/base/article.cls
