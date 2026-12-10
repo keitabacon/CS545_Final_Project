@@ -7,8 +7,6 @@ import numpy as np
 
 import pandas as pd
 
-import matplotlib
-
 import matplotlib.pyplot as plt
 
 
@@ -18,7 +16,6 @@ import matplotlib.pyplot as plt
 d = 3   # state dimension (x, y, z): number of inputs  and outputs for the neural ODE ()
 ## We have a single hidden layer with 40 neurons
 H = 40   # neurons
-
 
 #################################################
 ## Load data
@@ -50,7 +47,6 @@ dt = t[1] - t[0]
 # we train the neural network in shorter segments. Each segment will have 100 data points
 
 starting_point, split = int(0 / dt), int(80.0 / dt)  ## starting point =0
-
 
 
 #####################
@@ -85,15 +81,12 @@ Xtr, idx_tr = make_windows(all_data, starting_point, split)  # Training data, sh
 Xte, idx_te = make_windows(all_data, split, len(all_data))  # For the test data, shape (20, 101, 3)
 
 
-
 ##################################################################
 ### Normalization process
 ##
 ## Calculate the global mean and standard deviation
 
 mu = Xtr.reshape(-1, d).mean(axis=0)   ## mean of x, y, z, shape (3,) # Mean of each column
-
-
 
 sd = Xtr.reshape(-1, d).std(axis=0)# std  of x, y, z, shape (3,) ## std fo each column
 
@@ -110,17 +103,11 @@ def denormalize(Z):
     return Z * sd + mu
 
 
-
-
 ## These are the target values; they will be used in the loss function.
 ## Normalize the target values
 Y = normalize(Xtr).transpose(1, 0, 2)   # (101, 79, 3)
 
 #print("Shape of Y", Y.shape)
-
-
-## Normalize the test data  using the same mean and stardad variance computed from the training data
-Z0_test = normalize(Xte[:, 0])  # Shape  (20, 3)
 
 
 ### Define the activation function
@@ -133,7 +120,6 @@ def sigmoid(a):
 def sigmoid_prime(u):
     
     return u * (1 - u)   
-
 
 
 ## Define parameters for the neural ODE
@@ -157,8 +143,6 @@ def f(p, Z):
     o = u @ p["W2"].T + p["b2"]    # linear output layer (no activation)
 
     return o  ## These are the slopes ## shape (79, 3) for the training data
-
-
 
 
 
@@ -297,7 +281,6 @@ def loss_and_grads(p, L=L, wd=1e-5):
 
 
 
-
 def adam_init(p):
 
     m = {}
@@ -327,8 +310,6 @@ def adam_step(p, g, m, v, it, eta=0.01, beta1=0.9, beta2=0.999, eps=1e-8):
         p[k] = p[k] - eta * m_hat / (np.sqrt(v_hat) + eps) ## Update the parameters
 
     return
-
-
 
 
 
@@ -400,7 +381,7 @@ pred = denormalize(pred_val).transpose(1, 0, 2)    # back to original units, (79
 
 
 ######################################
-# Plot for one test segment 
+# Plot for one traning segment
 
 j = 50      ##  j goes from 0 to 79 ## There are 79 segments for the training data   
 
