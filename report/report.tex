@@ -11,6 +11,7 @@
 
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ODESolve}{\operatorname{ODESolve}}
 
 \title{Using Neural ODEs to Learn Lorenz Equations \\ 
         \Large CS 545 Machine Learning Final Project}
@@ -22,6 +23,7 @@
 \maketitle
 
 \section{Introduction}
+<<<<<<< HEAD
 Often it can be difficult, if not impossible, to find an analytic form for the vector field $\mathbf{f}$ of a dynamical system $\dot{\mathbf{x}}=\mathbf{f}(t,\mathbf{x})$ that represents a complex phenomenon to suitable precision. This becomes more challenging when the underlying system is chaotic and/or when the data is noisy. Therefore, in the last few years, there have been multiple algorithms developed to learn the vector field of the underlying dynamical system hidden in an observed time series. The method we will focus on in this paper is the method of Neural ODEs, introduced in 2018 by Chen et al. 
 
 In a Residual Neural Network, updates on hidden layers $\{\mathbf{h}_t\}_{t=1}^T$ has the form
@@ -43,6 +45,18 @@ In particular, we are interested in investigating how Neural ODEs can handle cha
 where $\sigma, \rho, \beta >0$ are parameters \citep{Strogatz_2024}. 
 
 
+=======
+%Ashlynn
+
+\section{Methodology}
+%Paulino
+
+\section{Results}
+%Keita
+
+\section{Conclusion}
+%all 3 of us
+>>>>>>> a504179ca494e9e25bcdb0d6dda273ef54a9b3ba
 
 \section{Methodology}
 
