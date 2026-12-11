@@ -1,3 +1,9 @@
+####
+# note: this code has Julia package dependencies. Please run "python_julia_package_install_script.py" 
+# in the package_installation folder to install the needed packages on your Python kernel and Julia backend 
+# before running this script.
+####
+
 import autograd.numpy as np
 from scipy import stats
 from scipy.special import expit
@@ -5,7 +11,10 @@ from diffeqpy import ode
 import pandas as pd
 from autograd import elementwise_grad
 import matplotlib.pyplot as plt
+from juliacall import Main as jl
 
+#get needed solvers from Julia
+jl.seval("from OrdinaryDiffEqLowOrderRK import RK4, DP5; from OrdinaryDiffEqAdamsBashforthMoulton import VCAB4")
 #number of hidden neurons
 H = 40
 
@@ -13,10 +22,10 @@ H = 40
 dt = 0.01
 
 #load in data
-pure_df = pd.read_csv("model_code/data/lorenz_data_pure.csv") #dataset without noise
+pure_df = pd.read_csv("data/lorenz_data_pure.csv") #dataset without noise
 noisy_dfs = []
 for i in range(0,2):
-    noisy_dfs.append(pd.read_csv(f"model_code/data/lorenz_data_noise_{i}.csv"))
+    noisy_dfs.append(pd.read_csv(f"data/lorenz_data_noise_{i}.csv"))
 
 #neural net predicting the vector field
 def f_neural(u, p, t):
@@ -200,3 +209,8 @@ def plot_segment_trajectories(pred_ts, t0, tf):
     for var in vars:
         ax.plot(segment_data.t, [pred_ts.var, segment_data.var], linestyle = ["solid", "dashed"], label = [f"predicted {var}", f"true {var}"])
     fig.show()
+
+#test implementation for RK4
+
+RK4_losses, RK4_ts, RK4_weights = train_neural_ODE(pure_df, 0, 1, ode.RK4(), 500)
+print(RK4_losses, RK4_ts, RK4_weights)
