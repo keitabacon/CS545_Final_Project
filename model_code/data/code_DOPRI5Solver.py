@@ -8,6 +8,8 @@ from torchdiffeq import odeint
 
 import matplotlib.pyplot as plt
 
+from plotting_exports import save_plotting_data
+
 
 ##  Description: This is the code for a neural ODE, using dopr55 for integration and Adam as the optimizer.
 ## As well we use Pytorch library
@@ -213,6 +215,12 @@ pred = denormalize(pred_val.numpy()).transpose(1, 0, 2)  # (20, 101, 3), same sh
 j = 15       ##  j goes from 0 to 19 ## There are 20 segments for test data   
 
 t = np.arange(L + 1) * h
+
+with torch.no_grad():
+    save_plotting_data(
+        data_dir, "dopri5", t, Xte, pred, normalize, sd,
+        lambda states: f(0.0, W1.new_tensor(states)).numpy(),
+    )
 
 plt.figure(figsize=(8, 4.5))
 
