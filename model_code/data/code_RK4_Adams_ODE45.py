@@ -198,5 +198,5 @@ def plot_segment_trajectories(pred_ts, t0, tf):
     ax.legend()
     vars = ["x", "y", "z"]
     for var in vars:
-        ax.plot(segment_data.t, [pred_ts.var, segment_data.var], linestyle = ["dashed", "solid"], label = [f"predicted {var}", f"true {var}"])
+        ax.plot(segment_data.t, [pred_ts.var, segment_data.var], linestyle = ["solid", "dashed"], label = [f"predicted {var}", f"true {var}"])
     fig.show()
