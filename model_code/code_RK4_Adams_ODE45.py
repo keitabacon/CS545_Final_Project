@@ -127,12 +127,12 @@ def ode_sol_to_df(ode_sol, mu = 0.0, sigma = 1.0):
     df.insert(0, "t", time_array)
     return df
 
-def adam_optimizer(weights, past_m, past_v, dL_dp, alpha = 0.01, beta_1 = 0.9, beta_2 = 0.999, eps = 1e-8):
+def adam_optimizer(weights, past_m, past_v, dL_dp, epoch, alpha = 0.01, beta_1 = 0.9, beta_2 = 0.999, eps = 1e-8):
     m = beta_1 * past_m + (1-beta_1) * dL_dp #first moment (mean) estimate
     v = beta_2 * past_v + (1-beta_2) * np.square(dL_dp) #second moment (variance) estimate
     #bias corrections
-    m_hat = m/(1-beta_1) 
-    v_hat = v/(1-beta_2)
+    m_hat = m/(1-beta_1**epoch) 
+    v_hat = v/(1-beta_2**epoch)
     updated_weights = weights - alpha * m_hat / (np.sqrt(v_hat) + eps)
     return updated_weights, m_hat, v_hat
 
@@ -195,10 +195,10 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
         dL_dinput_weights, dL_dinput_bias, dL_dhidden_weights, dL_dhidden_bias = dL_dp
 
         #weight and bias updates
-        up_input_weights, up_input_weights_m, up_input_weights_v = adam_optimizer(input_weights, input_weights_m, input_weights_v, dL_dinput_weights)
-        up_input_bias, up_input_bias_m, up_input_bias_v = adam_optimizer(input_bias, input_bias_m, input_bias_v, dL_dinput_bias)
-        up_hidden_weights, up_hidden_weights_m, up_hidden_weights_v = adam_optimizer(hidden_weights, hidden_weights_m, hidden_weights_v, dL_dhidden_weights)
-        up_hidden_bias, up_hidden_bias_m, up_hidden_bias_v = adam_optimizer(hidden_bias, hidden_bias_m, hidden_bias_v, dL_dhidden_bias)
+        input_weights, input_weights_m, input_weights_v = adam_optimizer(input_weights, input_weights_m, input_weights_v, dL_dinput_weights, epoch)
+        input_bias, input_bias_m, input_bias_v = adam_optimizer(input_bias, input_bias_m, input_bias_v, dL_dinput_bias, epoch)
+        hidden_weights, hidden_weights_m, hidden_weights_v = adam_optimizer(hidden_weights, hidden_weights_m, hidden_weights_v, dL_dhidden_weights, epoch)
+        hidden_bias, hidden_bias_m, hidden_bias_v = adam_optimizer(hidden_bias, hidden_bias_m, hidden_bias_v, dL_dhidden_bias, epoch)
 
     input_weights_final = input_weights
     input_bias_final = input_bias
