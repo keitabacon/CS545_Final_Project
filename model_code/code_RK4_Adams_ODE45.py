@@ -8,7 +8,6 @@ import autograd.numpy as np
 from diffeqpy import ode
 import pandas as pd
 from autograd import make_vjp
-from autograd import grad
 import matplotlib.pyplot as plt
 from juliacall import Main as jl
 
@@ -33,18 +32,19 @@ def sigmoid(v):
 #neural net predicting the vector field
 def f_neural(u, p, t):
     """
-    Neural net predicting the vector field. The neural net has one hidden layer with 40 neurons. Input layer has 5 neurons: 3 state variables, 1 time, 1 bias.
+    Neural net predicting the vector field. The neural net has one hidden layer with 40 neurons. Input layer has 4 neurons: 3 state variables, 1 time.
     Output has 3 neurons: dx, dy, dz. 
 
     :param u: value of state variables
-    :param p: list of input and hidden weight matrices. input is H x 5 (H hidden neurons, 5 input neurons) and hidden is 3 x (H + 1) (3 outputs for vector field, H hidden neurons + 1 bias)
+    :param p: list of input, hidden weight matrices and biases. input is H x 4 (H hidden neurons, 4 input neurons) 
+    and hidden is 3 x H (3 outputs for vector field, H hidden neurons). input bias Hd vector, hidden bias 3d vector
     :param t: time
-    :return du: array
+    :return du: slopes
     """
-    input_weights, hidden_weights = p
-    input_data = np.concatenate([u, [t], [1.0]]) #state variables, time, and bias
-    hidden_layer_values = np.append(sigmoid(input_weights @ input_data), [1.0]) #input to hidden units, with bias
-    du = sigmoid(hidden_weights @ hidden_layer_values)
+    input_weights, input_bias, hidden_weights, hidden_bias = p
+    input_data = np.concatenate([u, [t]]) #state variables, time, and bias
+    hidden_layer_values = sigmoid(input_weights @ input_data + input_bias) #input to hidden units, with bias
+    du = sigmoid(hidden_weights @ hidden_layer_values + hidden_bias)
 
     return du
 
@@ -54,25 +54,30 @@ def f_neural_ip(du, u, p, t):
     Output has 3 neurons: dx, dy, dz. In-place version for Julia solver compatibility.
 
     :param u: value of state variables
-    :param p: list of input and hidden weight matrices. input is H x 5 (H hidden neurons, 5 input neurons) and hidden is 3 x (H + 1) (3 outputs for vector field, H hidden neurons + 1 bias)
+    :param p: list of input, hidden weight matrices and biases. input is H x 4 (H hidden neurons, 4 input neurons) 
+    and hidden is 3 x H (3 outputs for vector field, H hidden neurons). input bias Hd vector, hidden bias 3d vector
     :param t: time
     :param du: in-place vector of time derivative
     """
-    du = f_neural(u, p, t)
+    du_vector = f_neural(u, p, t)
+    for i in range(3): #Julia in-place needs this format.
+        du[i] = du_vector[i]
 
 def unpack_aug_state(state_var, loss_grad, p):
-    input_weights, hidden_weights = p
+    input_weights, input_bias, hidden_weights, hidden_bias = p
     input_weights_flat = input_weights.flatten()
     hidden_weights_flat = hidden_weights.flatten()
-    aug_state_vector = np.concatenate((state_var, loss_grad, input_weights_flat, hidden_weights_flat))
+    aug_state_vector = np.concatenate((state_var, loss_grad, input_weights_flat, input_bias, hidden_weights_flat, hidden_bias))
     return aug_state_vector
 
 def pack_aug_state(aug_state_vector):
     state_var = aug_state_vector[0:3]
     loss_grad = aug_state_vector[3:6]
-    input_weights = np.vstack((aug_state_vector[(6 + i * 5):(6 + (i + 1) * 5)] for i in range(H)))
-    hidden_weights = np.vstack((aug_state_vector[(H * 5 + i * (H + 1)):(H * 5 + (i + 1) * (H + 1))] for i in range(3)))
-    p = (input_weights, hidden_weights)
+    input_weights = np.vstack((aug_state_vector[(6 + i * 4):(6 + (i + 1) * 4)] for i in range(H)))
+    input_bias = aug_state_vector[(6+4*H):(6+5*H)]
+    hidden_weights = np.vstack((aug_state_vector[(6 + H * 5 + i * H):(6 + H * 5 + (i + 1) * H)] for i in range(3)))
+    hidden_bias = aug_state_vector[-3:]
+    p = (input_weights, input_bias, hidden_weights, hidden_bias)
     return state_var, loss_grad, p
 
 def aug_dynamics(daug, aug_state_vector, p, t):
@@ -80,7 +85,10 @@ def aug_dynamics(daug, aug_state_vector, p, t):
     #get jacobian-vector products for aug_dynamics
     df_neural_du, out_u = make_vjp(f_neural, argnum = 0)(z, p_state, t)
     df_neural_dp, out_p = make_vjp(f_neural, argnum = 1)(z, p_state, t)
-    daug = unpack_aug_state(f_neural(z, p, t), df_neural_du(-a), df_neural_dp(-a))
+    N = len(aug_state_vector)
+    daug_vector = unpack_aug_state(f_neural(z, p, t), df_neural_du(-a), df_neural_dp(-a))
+    for i in range(N): #Julia in-place needs this format.
+        daug[i] = daug_vector[i]
 
 def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
     """
@@ -95,20 +103,18 @@ def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
     :return dL_dut0: gradient of loss wrt initial state
     :return dL_dp: gradient of loss wrt parameters p of neural net
     """
-    input_weights, hidden_weights = p
-    s0 = unpack_aug_state(final_state, dL_dutf, [np.zeros_like(input_weights), np.zeros_like(hidden_weights)])
+    input_weights, input_bias, hidden_weights, hidden_bias = p
+    s0 = unpack_aug_state(final_state, dL_dutf, (np.zeros_like(input_weights), np.zeros_like(input_bias), np.zeros_like(hidden_weights), np.zeros_like(hidden_bias)))
     tspan = (tf, t0) #want to **backward** solve, not forward solve
     backsolve_prob = ode.ODEProblem(aug_dynamics, s0, tspan, p)
     backsolve_sol = ode.solve(backsolve_prob, solver)
-    backsolve_array = pd.DataFrame(backsolve_sol).to_numpy()
+    backsolve_array = np.append(np.transpose([np.asarray(backsolve_sol.t)]), np.asarray(ode.transpose(ode.stack(backsolve_sol.u))), axis = 1)
     aug_state_0 = backsolve_array[0, 1:] #get state at t0
     ut0, dL_dut0, dL_dp = pack_aug_state(aug_state_0)
     return dL_dut0, dL_dp
 
 def loss(pred_traj_ts, compared_data):
     pred_traj_ts = pred_traj_ts.to_numpy()
-    t0 = pred_traj_ts[0, 0]
-    tf = pred_traj_ts[-1, 0]
     N = np.shape(pred_traj_ts)[0] #number of time steps to compare
     L = np.sum([np.linalg.norm(pred_traj_ts[i, 1:] - compared_data[i, 1:])**2 for i in range(N)]) / N
     return L
@@ -132,9 +138,11 @@ def adam_optimizer(weights, past_m, past_v, dL_dp, alpha = 0.01, beta_1 = 0.9, b
 
 
 def train_neural_ODE(data, t0, tf, solver, num_epochs):
-    #initialize neural net weights. sample from Unif(-0.5, 0.5) distribution
-    input_weights = np.random.random_sample((H, 5)) - 0.5 
-    hidden_weights = np.random.random_sample((3, H + 1)) - 0.5
+    #initialize neural net weights and biases. sample from Unif(-0.5, 0.5) distribution
+    input_weights = np.random.random_sample((H, 4)) - 0.5
+    input_bias = np.random.random_sample(H) - 0.5 
+    hidden_weights = np.random.random_sample((3, H)) - 0.5
+    hidden_bias = np.random.random_sample(3)
 
     #take only needed data for desired segment
     train_data = data.loc[(data['t'] >= t0) & (data['t'] <= tf)].to_numpy()
@@ -154,40 +162,49 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
     u0 = train_data_normalized[0, 1:]
 
     #initialize list of losses
-    losses = []
+    losses = np.zeros(num_epochs)
 
     #initialize 1st and 2nd moments for Adams optimizer
     input_weights_m = np.zeros_like(input_weights)
     input_weights_v = np.zeros_like(input_weights)
+    input_bias_m = np.zeros_like(input_bias)
+    input_bias_v = np.zeros_like(input_bias)
     hidden_weights_m = np.zeros_like(hidden_weights)
     hidden_weights_v = np.zeros_like(hidden_weights)
+    hidden_bias_m = np.zeros_like(hidden_bias)
+    hidden_bias_v = np.zeros_like(hidden_bias)
 
     #training
     for epoch in range(num_epochs):
         #forward pass
-        p = (input_weights, hidden_weights)
+        p = (input_weights, input_bias, hidden_weights, hidden_bias)
+        print(hidden_bias)
         forward_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p)
         forward_sol = ode.solve(forward_ODEProblem, solver, saveat = dt)
         pred_traj_ts = ode_sol_to_df(forward_sol, mu = mu_data, sigma = sigma_data)
         
         #compute loss
         current_loss = loss(pred_traj_ts, train_data)
-        np.append(losses, current_loss) #add loss to list of losses
+        losses[epoch] = current_loss #add loss to list of losses
 
         #backward pass
         #reverse-mode derivative (algorithm 1, Chen 2018)
         current_final_state = pred_traj_ts.to_numpy()[-1, 1:]
         current_dL_dutf = (2/N)*(current_final_state - train_data_final)
         dL_dut0, dL_dp = reverse_mode_derivative(p, t0, tf, current_final_state, current_dL_dutf, solver)
-        dL_dinput_weights, dL_dhidden_weights = dL_dp
+        dL_dinput_weights, dL_dinput_bias, dL_dhidden_weights, dL_dhidden_bias = dL_dp
 
-        #adam optimizers
-        input_weights, input_weights_m, input_weights_v = adam_optimizer(input_weights, input_weights_m, input_weights_v, dL_dinput_weights)
-        hidden_weights, hidden_weights_m, hidden_weights_v = adam_optimizer(hidden_weights, hidden_weights_m, hidden_weights_v, dL_dhidden_weights)
+        #weight and bias updates
+        up_input_weights, up_input_weights_m, up_input_weights_v = adam_optimizer(input_weights, input_weights_m, input_weights_v, dL_dinput_weights)
+        up_input_bias, up_input_bias_m, up_input_bias_v = adam_optimizer(input_bias, input_bias_m, input_bias_v, dL_dinput_bias)
+        up_hidden_weights, up_hidden_weights_m, up_hidden_weights_v = adam_optimizer(hidden_weights, hidden_weights_m, hidden_weights_v, dL_dhidden_weights)
+        up_hidden_bias, up_hidden_bias_m, up_hidden_bias_v = adam_optimizer(hidden_bias, hidden_bias_m, hidden_bias_v, dL_dhidden_bias)
 
     input_weights_final = input_weights
+    input_bias_final = input_bias
     hidden_weights_final = hidden_weights
-    p_final = (input_weights_final, hidden_weights_final)
+    hidden_bias_final = hidden_bias
+    p_final = (input_weights_final, input_bias_final, hidden_weights_final, hidden_bias_final)
     final_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p_final)
     final_sol = ode.solve(final_ODEProblem, solver, saveat = dt)
     final_ts = ode_sol_to_df(final_sol, mu = mu_data, sigma = sigma_data)
@@ -196,10 +213,10 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
 
 def test_neural_ODE(data, t0, tf, p_final, solver):
     #normalize test data
-    test_data = data.loc[data.t >= t0 and data.t <= tf]
-    mu_data = data[:, 1:].mean(axis = 0)
-    sigma_data = data[:, 1:].mean(axis = 0)
-    test_data_normalized = np.concatenate(test_data[0, :], (test_data[:, 1:] - mu_data) / sigma_data) #normalized data
+    test_data = data.loc[(data.t >= t0) & (data.t <= tf)].to_numpy()
+    mu_data = data[:, 1:].to_numpy().mean(axis = 0)
+    sigma_data = data[:, 1:].to_numpy().std(axis = 0)
+    test_data_normalized = np.append(np.transpose([test_data[:, 0]]), (test_data[:, 1:] - mu_data) / sigma_data, axis = 1) #normalized data
 
     #solve the ODE over segment [t0, tf]
     u0 = test_data_normalized[0, 1:]
@@ -214,7 +231,7 @@ def test_neural_ODE(data, t0, tf, p_final, solver):
 
 def plot_segment_trajectories(pred_ts, t0, tf):
     #get data for only the segment
-    segment_data = pure_df.loc[pure_df.t >= t0 & pure_df.t <= tf]
+    segment_data = pure_df.loc[(pure_df["t"] >= t0) & (pure_df["t"] <= tf)]
 
     #plot the trajectories
     fig, ax = plt.subplots()
@@ -222,13 +239,29 @@ def plot_segment_trajectories(pred_ts, t0, tf):
     ax.set_xlim(t0, tf)
     ax.set_xlabel("t")
     ax.set_ylabel("x, y, z")
-    ax.legend()
     vars = ["x", "y", "z"]
+    colors = {"x": "green", "y": "blue", "z": "red"}
     for var in vars:
-        ax.plot(segment_data.t, [pred_ts.var, segment_data.var], linestyle = ["solid", "dashed"], label = [f"predicted {var}", f"true {var}"])
+        ax.plot(segment_data.t, pred_ts[var], linestyle = "solid", label = f"predicted {var}", color = colors[var])
+        ax.plot(segment_data.t, segment_data[var], linestyle = "dashed", label = f"observed {var}", color = colors[var])
+    ax.legend()
     fig.show()
 
 #test implementation for RK4
 
-# RK4_losses, RK4_ts, RK4_weights = train_neural_ODE(pure_df, 0, 1, jl.seval("RK4()"), 500)
-# print(RK4_losses, RK4_ts, RK4_weights)
+RK4_losses, RK4_ts, RK4_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("RK4()"), 500)
+print(f"RK4 Losses: {RK4_losses}\n")
+plot_segment_trajectories(RK4_ts, 5.0, 6.0)
+plt.show()
+
+#test implementation for DP5 (ODE45)
+DP5_losses, DP5_ts, DP5_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("DP5()"), 500)
+print(f"ode45 Losses: {DP5_losses}\n")
+plot_segment_trajectories(DP5_ts, 5.0, 6.0)
+plt.show()
+
+#test implementation for implicit Adams
+Adams_losses, Adams_ts, Adams_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("VCAB4()"), 500)
+print(f"Adams Losses: {Adams_losses}\n")
+plot_segment_trajectories(Adams_ts, 5.0, 6.0)
+plt.show()
