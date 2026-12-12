@@ -131,8 +131,8 @@ def adam_optimizer(weights, past_m, past_v, dL_dp, epoch, alpha = 0.01, beta_1 =
     m = beta_1 * past_m + (1-beta_1) * dL_dp #first moment (mean) estimate
     v = beta_2 * past_v + (1-beta_2) * np.square(dL_dp) #second moment (variance) estimate
     #bias corrections
-    m_hat = m/(1-beta_1**epoch) 
-    v_hat = v/(1-beta_2**epoch)
+    m_hat = m / (1 - beta_1 ** epoch) 
+    v_hat = v / (1 - beta_2 ** epoch)
     updated_weights = weights - alpha * m_hat / (np.sqrt(v_hat) + eps)
     return updated_weights, m_hat, v_hat
 
