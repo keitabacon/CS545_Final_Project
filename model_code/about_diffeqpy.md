@@ -106,4 +106,15 @@ def f(du, u, p, t):
     du[1] = - gamma * y + delta * x * y
 ```
 
-Then the rest of the process is the same.
+Then the rest of the process is the same. 
+
+To convert the solution to a pandas dataframe:
+
+```
+import pandas as pd
+
+time_array = np.asarray(sol.t)
+state_array = np.asarray(ode.transpose(ode.stack(sol.u)))
+sol_df = pd.DataFrame(state_array, columns = ["x", "y"])
+sol_df.insert(0, "t", timearray)
+```
