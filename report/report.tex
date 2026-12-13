@@ -23,16 +23,41 @@
 \maketitle
 
 \section{Introduction}
-%Ashlynn
+Often it can be difficult, if not impossible, to find an analytic form for the vector field $\mathbf{f}$ of a dynamical system $\dot{\mathbf{x}}=\mathbf{f}(t,\mathbf{x})$ of coupled ordinary differential equations (ODEs) that represents a complex phenomenon to suitable precision. This becomes more challenging when the underlying system is chaotic and/or when the data is noisy, which is often the case if our desire is to model a real-world complex system. Therefore, in the last few years, there have been multiple algorithms developed to learn the vector field of the underlying dynamical system hidden in an observed time series. The method we will focus on in this paper is the method of Neural ODEs, introduced in 2018 by \citeauthor{chen2026neuralordinarydifferentialequations}
+
+In a Residual Neural Network (RNN), updates on hidden layers $\{\mathbf{h}_t\}_{t=1}^T$ have the form
+\[\mathbf{h}_{t+1}=\mathbf{h}_t+f(\mathbf{h}_t, \theta_t),\]
+where $f$ is the objective function, and $\theta_t$ are the objective parameters. Here, the updates are discrete, rather than continuous. One may observe that the layer update looks very close to a forward Euler integration. Neural ODEs aim to capitalize on this obervation by training the continuous analogue
+\[\frac{d\mathbf{h}(t)}{dt}=f(t, \mathbf{h}(t), \theta_t),\]
+where $\mathbf{h}(t)$ is the continuously defined hidden layer. 
+
+As we shall see, Neural ODEs can be thought of as a continuous extension of a typical RNN, and are often used to learn the dynamics of a system given its time series. Rather than updating the hidden layers in discrete time steps like an RNN, we pass an ODE solver to \textit{integrate} the hidden layers over time instead. The neural network $f(\mathbf{x}, \theta, t)$ we train represents the time derivatives of the trajectory, rather than the trajectory itself. The aim is to train this neural network to see how well it can capture the \textit{dynamics} of the system.
+
+For our project, we are interested in investigating how Neural ODEs can handle chaotic systems, i.e., systems in which small changes in initial conditions can lead to drastic changes in the dynamics. A quintessential example of a chaotic system is the Lorenz Equations, developed by Ed Lorenz in 1963 to model convection rolls in the atmosphere. The equations are given by
+\begin{equation} \label{Lorenz_eq}
+        \begin{split}
+        \dot{x} &= \sigma(y-x)\\
+        \dot{y} &= \rho x - y - xz \\
+        \dot{z} &= xy - \beta z,
+        \end{split}
+\end{equation}
+where $\sigma, \rho, \beta > 0$ are parameters \citep{Strogatz_2024}. In the context of convection rolls, $\sigma$, known as the \textbf{Prandtl number}, represents the ratio of the rate of momentum diffusion to thermal diffusion. $\rho$, known as the \textbf{Rayleigh number}, represents the driving force for convection due to the temperature difference across the fluid layer. It is known that a value of $\rho = 28$ places the system into a chaotic structure. Finally, the \textbf{geometric factor} $\beta$ is the aspect ratio of the convective cells \citep{kashyap2024modelingchaoticlorenzode}. Plotting the Lorenz equations with a chaotic structure creates what is known as a \textbf{strange attractor}, a thin set that looks like a pair of butterfly wings where the trajectories rotate aperiodically around two points in phase space, as can be seen in Figure \ref{fig:Lorenz_plot} \citep{Strogatz_2024}. 
+
+Being able to learn the dynamics of a chaotic system such as this would aid in the improvement of convection prediction, and would shed light on how stiff, chaotic systems can be learned. As shall be seen in Section 2, a crucial hyperparameter of a neural ODE is the numerical ODE solver that is used for the forward pass and back propagation, as both of these involve integrating one or more ODE systems. Since there are so many known ODE solvers to choose from, it can be hard to find the right one that works for a given time series, especially if it is chaotic and noisy. Thus, we wish to compare the performance of various ODE solvers in learning both the trajectory and the dynamics of this system given the time series by testing each solver against data with varying levels of noise.
+
+\begin{figure}
+        \begin{center}
+                \begin{tabular}{cc}
+                        \includegraphics[scale=0.5]{figures/intro_lorenz_plot.png} & \includegraphics[scale = 0.5]{figures/intro_lorenz_component_plot.png}
+                \end{tabular}
+                \caption{Phase portrait and component plots of a chaotic Lorenz system with initial condition $(x_0, y_0, z_0) = (1, 0, 0)$ and parameters $\sigma = 10, \rho = 28$, and $\beta = 7/3$. The ``butterfly wings'' on the left are known as the \textbf{strange attractor}. As can be seen in the component plots, the oscillations happen unpredictably and aperiodically.}
+                \label{fig:Lorenz_plot}
+        \end{center}
+\end{figure}
 
 \section{Methodology}
 
-
-
-\subsection{Statement of the problem}
-
-This study compares the performance of five ordinary differential equation (ODE) solvers within a neural ODE applied to the Lorenz system, using error analysis. Furthermore, model parameters (e.g., weights and biases) are updated using the Adam optimizer.
-
+A neural ODE was trained using data generated from the Lorenz system. The network parameters (weights and biases) were optimized using the Adam optimizer. Subsequently, the trained model was integrated with five different ODE solvers, and the trajectories predicted by each were plotted alongside the actual solution to evaluate prediction accuracy. In this section, we provide further details regarding the experiments.
 
 
 
@@ -134,11 +159,11 @@ This is the average of the slope at the start and the slope at the end, times th
 
 
 
+
 \section{Results}
 
 \section{Conclusion}
 
-\nocite{}
 \bibliography{sources.bib}
 
 \end{document}
