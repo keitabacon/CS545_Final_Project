@@ -1,14 +1,17 @@
 # Fdb version 4
-["bibtex report"] 1797154375.08731 "report.aux" "report.bbl" "report" 1797154376.09537 0
+["bibtex report"] 1797154828.23197 "report.aux" "report.bbl" "report" 1797154829.76569 0
   "./sources.bib" 1797153919.67595 3406 e31d0aef649922922c6b073dd5de639e ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1797154375.77738 2400 f90e8e45fc11ccfe9590e1b83957b74a "pdflatex"
+  "report.aux" 1797154829.47268 3425 f8e1eeb145ebe876b11c143e2eba71c0 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1797154375.21284 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797154376.09554 0
-  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797154114.86605 12787 fcd23cee5656628cc3f19ceb784c4ee7 ""
+["pdflatex"] 1797154828.3589 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797154829.76599 0
+  "../model_code/data/lorenz_forecast_overlay_noise_2.png" 1797154826.36926 147574 38c5b8148a676e11c5f649a2e4426e9d ""
+  "../model_code/data/lorenz_forecast_overlay_pure.png" 1797154826.36985 129216 d53b77a67bd68a126c1593082406fe4c ""
+  "../model_code/data/lorenz_forecast_rmse.png" 1797154826.37045 144196 b54d0d5e1a1cb7613bdcac4a5369db99 ""
+  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797154826.37467 17562 3d244cd90eb1de45b2e8203fe81d2055 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -85,9 +88,10 @@
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "figures/intro_lorenz_component_plot.png" 1797154114.86009 81802 fd5068ac2f1da6d7a39deb2b907f981a ""
   "figures/intro_lorenz_plot.png" 1797154114.86067 53072 980c1d344dc87acbe77389a95b450d70 ""
-  "report.aux" 1797154375.77738 2400 f90e8e45fc11ccfe9590e1b83957b74a "pdflatex"
-  "report.bbl" 1797154375.21062 2658 4713940336755e1e8f5870380ff4ec0f "bibtex report"
-  "report.tex" 1797154114.86605 12787 fcd23cee5656628cc3f19ceb784c4ee7 ""
+  "lorenz_vector_fields_clean.png" 1797154826.37432 203596 4aee8c1daf6f38a23f7614d576694d8a ""
+  "report.aux" 1797154829.47268 3425 f8e1eeb145ebe876b11c143e2eba71c0 "pdflatex"
+  "report.bbl" 1797154828.3563 2658 4713940336755e1e8f5870380ff4ec0f "bibtex report"
+  "report.tex" 1797154826.37467 17562 3d244cd90eb1de45b2e8203fe81d2055 ""
   (generated)
   "report.aux"
   "report.log"

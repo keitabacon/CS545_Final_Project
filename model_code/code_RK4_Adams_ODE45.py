@@ -113,10 +113,10 @@ def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
     ut0, dL_dut0, dL_dp = pack_aug_state(aug_state_0)
     return dL_dut0, dL_dp
 
-def loss(pred_traj_ts, compared_data):
+def loss(pred_traj_ts, compared_data, input_weights, hidden_weights):
     pred_traj_ts = pred_traj_ts.to_numpy()
     N = np.shape(pred_traj_ts)[0] #number of time steps to compare
-    L = np.sum([np.linalg.norm(pred_traj_ts[i, 1:] - compared_data[i, 1:])**2 for i in range(N)]) / N
+    L = np.sum([np.linalg.norm(pred_traj_ts[i, 1:] - compared_data[i, 1:])**2 for i in range(N)]) / N + np.linalg.norm(input_weights) ** 2 + np.linalg.norm(hidden_weights) ** 2
     return L
 
 def ode_sol_to_df(ode_sol):
