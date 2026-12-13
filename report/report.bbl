@@ -1,8 +1,61 @@
+<<<<<<< Updated upstream
 \begin{thebibliography}{0}
+=======
+\begin{thebibliography}{9}
+>>>>>>> Stashed changes
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+<<<<<<< Updated upstream
+=======
+\bibitem[Ahmed(2012)]{Ahmed2012}
+Waleed Ahmed.
+\newblock Matlab/ode45 for differential equations and engineering applications: Advantages and disadvantages.
+\newblock 03 2012.
+
+\bibitem[Chen et~al.(2018)Chen, Rubanova, Bettencourt, and Duvenaud]{chen2018}
+Ricky T.~Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud.
+\newblock Neural ordinary differential equations.
+\newblock In \emph{Proceedings of the 32nd International Conference on Neural Information Processing Systems}, NIPS'18, page 6572–6583, Red Hook, NY, USA, 2018. Curran Associates Inc.
+
+\bibitem[Chen et~al.(2026)Chen, Rubanova, Bettencourt, and Duvenaud]{chen2026neuralordinarydifferentialequations}
+Ricky T.~Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud.
+\newblock Neural ordinary differential equations, 2026.
+\newblock URL \url{https://arxiv.org/abs/1806.07366}.
+
+\bibitem[Karimov et~al.(2017)Karimov, Butusov, and Tutueva]{Karinov2017}
+Artur Karimov, Denis Butusov, and Aleksandra Tutueva.
+\newblock Adaptive explicit-implicit switching solver for stiff odes.
+\newblock pages 440--444, 01 2017.
+\newblock \doi{10.1109/EIConRus.2017.7910586}.
+
+\bibitem[Kashyap et~al.(2024{\natexlab{a}})Kashyap, Dandekar, Dandekar, and Panat]{Sameera2024}
+Sameera Kashyap, Raj Dandekar, Rajat Dandekar, and Sreedath Panat.
+\newblock Modeling chaotic lorenz ode system using scientific machine learning, 10 2024{\natexlab{a}}.
+
+\bibitem[Kashyap et~al.(2024{\natexlab{b}})Kashyap, Dandekar, Dandekar, and Panat]{kashyap2024modelingchaoticlorenzode}
+Sameera~S Kashyap, Raj~Abhijit Dandekar, Rajat Dandekar, and Sreedath Panat.
+\newblock Modeling chaotic lorenz ode system using scientific machine learning, 2024{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2410.06452}.
+
+\bibitem[Kingma and Ba(2015)]{kingma2015adam}
+Diederik~P. Kingma and Jimmy Ba.
+\newblock Adam: A method for stochastic optimization.
+\newblock In \emph{International Conference on Learning Representations (ICLR)}, 2015.
+\newblock URL \url{https://arxiv.org/abs/1412.6980}.
+
+\bibitem[Schroers(2011)]{Schroers_2011}
+Bernd~J. Schroers.
+\newblock \emph{References}, page 116–116.
+\newblock AIMS Library of Mathematical Sciences. Cambridge University Press, 2011.
+
+\bibitem[Strogatz(2024)]{Strogatz_2024}
+Steven Strogatz.
+\newblock \emph{Chapter 9: Lorenz Equations}, page 337–375.
+\newblock CRC Press, 3 edition, 2024.
+
+>>>>>>> Stashed changes
 \end{thebibliography}
