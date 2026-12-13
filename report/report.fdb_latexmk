@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex report"] 1797122026.97506 "report.aux" "report.bbl" "report" 1797122187.49172 0
-  "./sources.bib" 1797121377.27104 951 339959a7435b9e43af78676c33ce5ca6 ""
+["bibtex report"] 1797141925.08885 "report.aux" "report.bbl" "report" 1797141979.16067 0
+  "./sources.bib" 1797139858.88684 951 339959a7435b9e43af78676c33ce5ca6 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1797122187.19598 1131 569c54756d1001379e63260827f86659 "pdflatex"
+  "report.aux" 1797141978.89505 1708 51c3a2f5c111401d9a295dfe8eac44f3 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1797122186.77818 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797122187.49192 0
-  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797122186.53903 7027 22a3af530532288368eb58da6f834916 ""
+["pdflatex"] 1797141978.31988 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797141979.16084 0
+  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797141978.12035 9386 9b99eabd3c237d5fb8dc4f321d606408 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex8.tfm" 1246382020 988 bdf658c3bfc2d96d3c8b02cfc1c94c20 ""
@@ -79,9 +79,11 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1760418334 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "report.aux" 1797122187.19598 1131 569c54756d1001379e63260827f86659 "pdflatex"
-  "report.bbl" 1797122027.08826 1055 55f0732e44aac2a3c08c8a22b633535b "bibtex report"
-  "report.tex" 1797122186.53903 7027 22a3af530532288368eb58da6f834916 ""
+  "figures/intro_lorenz_component_plot.png" 1797141126.31024 81802 fd5068ac2f1da6d7a39deb2b907f981a ""
+  "figures/intro_lorenz_plot.png" 1797140747.14395 53072 980c1d344dc87acbe77389a95b450d70 ""
+  "report.aux" 1797141978.89505 1708 51c3a2f5c111401d9a295dfe8eac44f3 "pdflatex"
+  "report.bbl" 1797141925.21207 1055 55f0732e44aac2a3c08c8a22b633535b "bibtex report"
+  "report.tex" 1797141978.12035 9386 9b99eabd3c237d5fb8dc4f321d606408 ""
   (generated)
   "report.aux"
   "report.log"

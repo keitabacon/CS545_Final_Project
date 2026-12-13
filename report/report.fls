@@ -105,6 +105,16 @@ INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx5.tfm
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmti10.tfm
 OUTPUT report.pdf
 INPUT /usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map
+INPUT ./figures/intro_lorenz_plot.png
+INPUT ./figures/intro_lorenz_plot.png
+INPUT ./figures/intro_lorenz_plot.png
+INPUT ./figures/intro_lorenz_plot.png
+INPUT ./figures/intro_lorenz_plot.png
+INPUT ./figures/intro_lorenz_component_plot.png
+INPUT ./figures/intro_lorenz_component_plot.png
+INPUT ./figures/intro_lorenz_component_plot.png
+INPUT ./figures/intro_lorenz_component_plot.png
+INPUT ./figures/intro_lorenz_component_plot.png
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/cm/cmbx12.tfm
 INPUT ./report.bbl
 INPUT ./report.bbl
