@@ -1,12 +1,10 @@
-\begin{thebibliography}{3}
+\begin{thebibliography}{9}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-<<<<<<< Updated upstream
-=======
 \bibitem[Ahmed(2012)]{Ahmed2012}
 Waleed Ahmed.
 \newblock Matlab/ode45 for differential equations and engineering applications: Advantages and disadvantages.
@@ -53,5 +51,4 @@ Steven Strogatz.
 \newblock \emph{Chapter 9: Lorenz Equations}, page 337–375.
 \newblock CRC Press, 3 edition, 2024.
 
->>>>>>> Stashed changes
 \end{thebibliography}
