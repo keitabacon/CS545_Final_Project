@@ -158,12 +158,88 @@ This is the average of the slope at the start and the slope at the end, times th
 
 
 
-
-
 \section{Results}
+
+\subsection{Forecast accuracy}
+
+For each of the different models, and noise rate, we computed root mean squared error (RMSE) across the 20 different iterations. This forecast accuracy graph will tell us how far away the predicted Lorenz system is from the actual Lorenz system for each of the iterations. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{../model_code/data/lorenz_forecast_rmse.png}
+    \label{fig:forecast-rmse}
+\end{figure}
+
+Euler, the baseline solver, had the highest correct observations over a single period of time. Finishing the highest in clean and STD of 1.5, and 2. For the clean, or pure, version of the training and the std of 2.0, Euler was by far and away the worst model as time progressed. Ultimately losing out to all of the models in those two sections by over 5 points. DOPRI5 has the second highest RMSE value, 1.5 and 2. While beating out Euler in the 1 standard noise deviation experiment. Lastly it is clear that Adam's has the Best prediction between the 3 different iterations. This is clear in the clean and 1.5 standard deviation experiments, where it has the lowest RMSE value. In the 2 standard deviation experiment, it is still the best model, but only by a small margin over DOPRI5.
+
+\subsection{Effect of noise on forecast trajectories}
+
+Figure~\ref{fig:forecast-overlays} compares the first iteration
+for clean observations and for observations with noise of
+standard deviation 2.0. In the clean example, Euler and DOPRI5 capture
+the main patterns in the $z$. Following the up and down but, the three Julia forecasts change little to none in this time frame showing us the flat nature of the ODE solver.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.49\linewidth]{../model_code/data/lorenz_forecast_overlay_pure.png}\hfill
+    \includegraphics[width=0.49\linewidth]{../model_code/data/lorenz_forecast_overlay_noise_2.png}
+    \label{fig:forecast-overlays}
+\end{figure}
+
+At the 2nd standard deviation noise level, Euler still captures the main rise in $z$ in this time frame. DOPRI5 predicts a later rise and misses the observed drops in x and y. Across all 20 iterations, DOPRI5  has a lower endpoint RMSE than Euler at this noise level. This graph gives us the ability to compare and contrast all of our different iterations.
+
+\begin{table}[!htbp]
+    \centering
+    \caption{RMSE at a forecast lead time of 1.0. The three Julia
+    implementations agree to two decimal places.}
+    \label{tab:endpoint-rmse}
+    \begin{tabular}{lrrr}
+        \hline
+        Observation noise SD & Euler & DOPRI5 & Julia RK4, DP5, VCAB4 \\
+        \hline
+        Clean & 19.86 & 14.65 & 10.44 \\
+        1.0 & 18.44 & 18.88 & 10.59 \\
+        1.5 & 14.33 & 13.95 & 11.30 \\
+        2.0 & 20.89 & 14.72 & 11.12 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+    The end of the models for each of these ODE solvers shows chaotic changes without clear indication of whats going on.
+(Table~\ref{tab:endpoint-rmse}). For example, DOPRI5 had a higher
+endpoint error at noise SD 1.0 than at either 1.5 or 2.0.
+
+\subsection{Learned vector fields}
+
+We compared the directions predicted by the models with those given by
+the Lorenz equations. In Figure~\ref{fig:vector-fields}, we hold z fixed
+at 25 and look at how x and y change at different points on that
+z level. Each arrow shows the direction the system would move from that
+point. We made the arrows the same length so the directions are easier
+to compare. 
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.78\linewidth]{lorenz_vector_fields_clean.png}
+    \caption{Directions given by the Lorenz equations and predicted by
+    three models trained on clean data. The arrows show how $x$ and $y$
+    change at $z=25$.}
+    \label{fig:vector-fields}
+\end{figure}
+
+We measured the angle between the predicted direction and the direction
+given by the Lorenz equations at 288 grid points.  Although Julia RK4 had a lower forecast error
+at the end of the test windows, DOPRI5 came closer to the directions
+given by the Lorenz equations on this z level. The comparison includes
+points outside the observed trajectory and is limited to direction
+in the $x$--$y$ plane at $z=25$.
 
 \section{Conclusion}
 
+In conclision the Adam model had the best performance across all of the different noise levels. It was able to capture the dynamics of the Lorenz system better than the other models, as evidenced by its lower RMSE values and better alignment with the true vector field. The results suggest that the choice of ODE solver can significantly impact the performance of Neural ODEs, especially in chaotic systems. Future work could explore more complex architectures and additional solvers to further improve the learning of the Lorenz system.
+
+
+\nocite{}
 \bibliography{sources.bib}
 
 \end{document}
