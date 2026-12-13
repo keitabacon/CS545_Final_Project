@@ -191,9 +191,8 @@ Adam's has the Best prediction between the 3 different iterations. This is clear
 \subsection{Effect of noise on forecast trajectories}
 
 Figure~\ref{fig:forecast-overlays} compares the first iteration
-for clean observations and for observations with noise of
-standard deviation 2.0. In the clean example, Euler and DOPRI5 capture
-the main patterns in the $z$. Following the up and down but, the three Julia forecasts change little to none in this time frame showing us the flat nature of the ODE solver.
+for clean observations and for observations with noise level $\sigma=2$. n the clean example, Euler and DOPRI5 capture the main patterns in $z$, whereas for $x$ and $y$ they do so only at the beginning, subsequently deviating from the actual trajectory.
+This is a general pattern we observe: our neural ODE model makes fairly accurate predictions at the beginning of the trajectories, but they subsequently diverge. Following the up and down but, the three Julia forecasts change little to none in this time frame showing us the flat nature of the ODE solver.
 
 \begin{figure}[!htbp]
     \centering
