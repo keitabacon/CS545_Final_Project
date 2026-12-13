@@ -183,7 +183,7 @@ For each of the different models, and noise rate, we computed root mean squared 
 
 
 In Figure ~\ref{fig:forecast-rmse} we can see that Euler, the baseline solver, had the highest correct observations over a single period of time. It finished with the highest percentage of correct observations for both the raw data (i.e., noise-free) and the data with noise levels of $\sigma=1.5$ and $\sigma = 2$. 
-For the clean version of the training data and a standard deviation of $\sigma =2$, Euler was, by far, the worst-performing model as time progressed. Ultimately losing out to all of the models in those two sections by over 5 points. DOPRI5 has the second highest RMSE value, 1.5 and 2. While beating out Euler in the 1 standard noise deviation experiment. Lastly it is clear that 
+For the clean version of the training data and a standard deviation of $\sigma =2$, Euler was, by far, the worst performing model as time progressed. Ultimately losing out to all of the models in those two sections by over 5 points. DOPRI5 has the second highest RMSE value, 1.5 and 2. While beating out Euler in the 1 standard noise deviation experiment. Lastly it is clear that 
 
 
 Adam's has the Best prediction between the 3 different iterations. This is clear in the clean and 1.5 standard deviation experiments, where it has the lowest RMSE value. In the 2 standard deviation experiment, it is still the best model, but only by a small margin over DOPRI5.
@@ -206,13 +206,12 @@ This is a general pattern we observe: our neural ODE model makes fairly accurate
 
 With a noise level of 2 standard deviations, the Euler method still captures the primary increase in $z$ within this time interval; for $x$ and $z$, it follows the initial pattern but subsequently diverges. DOPRI5 predicts a later increase and fails to capture the observed drops in $x$ and $y$; consequently, we note that its performance is poor compared to the Euler solver.
 
-Across the 20 iterations, DOPRI5 exhibits a lower RMSE at the end point compared to Euler for this noise level; this may be because, while both methods predict the trajectories very well at the beginning of each window, they subsequently diverge—with Euler potentially experiencing a greater degree of divergence. 
+Across the 20 iterations, DOPRI5 exhibits a lower RMSE at the end point compared to Euler for this noise level; this may be because, while both methods predict the trajectories very well at the beginning of each window, they subsequently diverge with Euler potentially experiencing a greater degree of divergence.  The end of the models for each of these ODE solvers shows chaotic changes without clear indication of whats going on.
+(Table~\ref{tab:endpoint-rmse}). For example, DOPRI5 had a higher
+endpoint error at noise  $\sigma=1$ than at either $\sigma=1.5$ or $\sigma=2$.
 
 \begin{table}[!htbp]
     \centering
-    \caption{RMSE at a forecast lead time of 1.0. The three Julia
-    implementations agree to two decimal places.}
-    \label{tab:endpoint-rmse}
     \begin{tabular}{lrrr}
         \hline
         Observation noise SD & Euler & DOPRI5 & Julia RK4, DP5, VCAB4 \\
@@ -223,11 +222,14 @@ Across the 20 iterations, DOPRI5 exhibits a lower RMSE at the end point compared
         2.0 & 20.89 & 14.72 & 11.12 \\
         \hline
     \end{tabular}
+    \caption{RMSE at a forecast lead time of 1.0. The three Julia implementations agree to two decimal places.}
+    \label{tab:endpoint-rmse}
 \end{table}
 
-    The end of the models for each of these ODE solvers shows chaotic changes without clear indication of whats going on.
-(Table~\ref{tab:endpoint-rmse}). For example, DOPRI5 had a higher
-endpoint error at noise SD 1.0 than at either 1.5 or 2.0.
+
+
+
+
 
 \subsection{Learned vector fields}
 
