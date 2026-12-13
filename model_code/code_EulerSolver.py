@@ -9,6 +9,8 @@ import pandas as pd
 
 import matplotlib.pyplot as plt
 
+from plotting_exports import save_plotting_data
+
 
 ## Description: This is the code for a neural ODE, using Euler for integration and Adam as the optimizer.
 
@@ -353,6 +355,11 @@ pred = denormalize(pred_val).transpose(1, 0, 2)    # back to original units, (20
 j = 10       ##  j goes from 0 to 19 ## There are 20 segments for test data   
 
 t = np.arange(L + 1) * h
+
+save_plotting_data(
+    data_dir, "euler", t, Xte, pred, normalize, sd,
+    lambda states: f(p, states),
+)
 
 plt.figure(figsize=(8, 4.5))
 

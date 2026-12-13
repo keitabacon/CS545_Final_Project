@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  12 DEC 2026 22:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  13 DEC 2026 01:25
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -253,37 +253,46 @@ Package pdftex.def Info: figures/intro_lorenz_component_plot.png  used on input 
 
 [2 <./figures/intro_lorenz_plot.png> <./figures/intro_lorenz_component_plot.png>]
 
-[3] (./report.bbl
-Underfull \hbox (badness 5878) in paragraph at lines 14--17
-[]\OT1/cmr/m/n/10 Sameera S Kashyap, Raj Ab-hi-jit Dan-dekar, Ra-jat Dan-dekar, and Sree-dath Panat.
+[3]
+
+[4{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] (./report.bbl
+Underfull \hbox (badness 5908) in paragraph at lines 34--37
+\OT1/cmr/m/n/10 el-ing chaotic lorenz ode sys-tem us-ing sci-en-tific ma-chine learn-ing, 2024b.  URL
  []
 
 
-Underfull \hbox (badness 3240) in paragraph at lines 14--17
-\OT1/cmr/m/n/10 Mod-el-ing chaotic lorenz ode sys-tem us-ing sci-en-tific ma-chine learn-ing, 2024.  URL
+Underfull \hbox (badness 4819) in paragraph at lines 39--43
+[]\OT1/cmr/m/n/10 Diederik P. Kingma and Jimmy Ba.  Adam: A method for stochas-tic op-ti-miza-
  []
 
-)
 
-[4] (./report.aux)
+Underfull \hbox (badness 1817) in paragraph at lines 39--43
+\OT1/cmr/m/n/10 tion.  In \OT1/cmr/m/it/10 In-ter-na-tional Con-fer-ence on Learn-ing Rep-re-sen-ta-tions (ICLR)\OT1/cmr/m/n/10 , 2015.  URL
+ []
+
+
+
+[5])
+
+[6] (./report.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 3619 strings out of 473190
- 52834 string characters out of 5715801
- 453794 words of memory out of 5000000
- 26842 multiletter control sequences out of 15000+600000
- 567833 words of font info for 71 fonts, out of 8000000 for 9000
+ 3645 strings out of 473190
+ 53340 string characters out of 5715801
+ 455087 words of memory out of 5000000
+ 26866 multiletter control sequences out of 15000+600000
+ 568168 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 57i,16n,65p,1048b,353s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on report.pdf (4 pages, 317028 bytes).
+ 57i,16n,65p,1135b,353s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
+Output written on report.pdf (6 pages, 339960 bytes).
 PDF statistics:
- 87 PDF objects out of 1000 (max. 8388607)
- 50 compressed objects within 1 object stream
+ 104 PDF objects out of 1000 (max. 8388607)
+ 61 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
  11 words of extra memory for PDF output out of 10000 (max. 10000000)
 
