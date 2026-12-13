@@ -265,7 +265,7 @@ in the $x$--$y$ plane at $z=25$.
 
 \section{Conclusion}
 
-In conclusion the Adam model had the best performance across all of the different noise levels. It was able to capture the dynamics of the Lorenz system better than the other models, as evidenced by its lower RMSE values and better alignment with the true vector field. The results suggest that the choice of ODE solver can significantly impact the performance of Neural ODEs, especially in chaotic systems. Future work could explore more complex architectures and additional solvers to further improve the learning of the Lorenz system.
+The Euler and Dopri5 ODE solvers offer the best performance in terms of describing the system's underlying dynamics. Both solvers align quite well at the beginning of each window, though they subsequently diverge. On the other hand the Adam model had the best performance across all of the different noise levels. It was able to capture the dynamics of the Lorenz system better than the other models, as evidenced by its lower RMSE values and better alignment with the true vector field. The results suggest that the choice of ODE solver can significantly impact the performance of Neural ODEs, especially in chaotic systems. Future work could explore more complex architectures and additional solvers to further improve the learning of the Lorenz system.
 
 
 \nocite{}
