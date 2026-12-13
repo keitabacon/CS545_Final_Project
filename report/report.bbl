@@ -1,9 +1,14 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{2}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Kashyap et~al.(2024)Kashyap, Dandekar, Dandekar, and Panat]{kashyap2024modelingchaoticlorenzode}
+Sameera~S Kashyap, Raj~Abhijit Dandekar, Rajat Dandekar, and Sreedath Panat.
+\newblock Modeling chaotic lorenz ode system using scientific machine learning, 2024.
+\newblock URL \url{https://arxiv.org/abs/2410.06452}.
 
 \bibitem[Strogatz(2024)]{Strogatz_2024}
 Steven Strogatz.
