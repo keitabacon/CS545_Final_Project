@@ -160,7 +160,7 @@ where $g_t$ represents the gradient of the loss with respect to $\theta$, $\beta
     \item \textbf{ode45:} The method is a member of the Runge–Kutta family of ODE solvers. More specifically, it uses six function evaluations to calculate fourth- and fifth-order accurate solutions with a variable time step. To update the time step, at each step, the method estimates two solutions to the ODE using RK4 and RK5; the difference between these solutions determines the adjustment made to the step size. In this way, the solver automatically adjusts the step size \cite{Ahmed2012}.
 
 
-    \item \textbf{Dopri8:} It is an explicit Runge-Kutta method. It computes an eighth-order solution and uses two embedded lower-order solutions (fifth and third order) to build the error estimate for adaptive step-size control.
+    \item \textbf{DOPRI5:} It is an explicit Runge-Kutta method. It computes an fifth-order to build the error estimate for adaptive step-size control. It is one of the neural network-based ODE solvers available in PyTorch.
 
 
     \item \textbf{Implicit Adam-Moulton:} The method is based on the idea of approximating the integrand with a polynomial within the interval $(t_n, t_{n+1})$ \cite{Karinov2017}. For $\frac{dy}{dt} = f_\theta(t, y)$
@@ -248,9 +248,9 @@ endpoint error at noise  $\sigma=1$ than at either $\sigma=1.5$ or $\sigma=2$.
 \subsection{Learned vector fields}
 
 We compared the directions predicted by the models with those given by
-the Lorenz equations. In Figure~\ref{fig:vector-fields}, we hold z fixed
-at 25 and look at how x and y change at different points on that
-z level. Each arrow shows the direction the system would move from that
+the Lorenz equations. In Figure~\ref{fig:vector-fields}, we hold $z$ fixed
+at 25 and look at how $x$ and $y$ change at different points on that
+$z$ level. Each arrow shows the direction the system would move from that
 point. We made the arrows the same length so the directions are easier
 to compare. 
 
@@ -266,9 +266,9 @@ to compare.
 We measured the angle between the predicted direction and the direction
 given by the Lorenz equations at 288 grid points.  Although Julia RK4 had a lower forecast error
 at the end of the test windows, DOPRI5 came closer to the directions
-given by the Lorenz equations on this z level. The comparison includes
+given by the Lorenz equations on this $z$ level. The comparison includes
 points outside the observed trajectory and is limited to direction
-in the $x$--$y$ plane at $z=25$.
+in the $x$--$y$ plane at $z=25$.  Both DOPRI5 and Euler approximate the actual vector field to some extent, although we can see that there are differences regarding the direction of the velocity vectors.
 
 \subsection{The butterfly effect}
 
@@ -277,7 +277,7 @@ in the $x$--$y$ plane at $z=25$.
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.6\textwidth]{report/figures/lorenz_butterfly_test.png}
-    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Testing process }
+    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Testing process using noise-free data. }
     \label{fig:butterfly_euler_test}
 \end{figure}
 
@@ -285,20 +285,20 @@ in the $x$--$y$ plane at $z=25$.
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.6\textwidth]{report/figures/lorenz_butterfly_training.png}
-    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Training process}
+    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Training process using noise-free data.}
     \label{fig:butterfly_euler_training}
 \end{figure}
 
-The butterfly effect is a property of chaotic systems, reflecting their dependence on initial conditions. In our study, by implementing a neural ODE with an Euler ODE solver, we can observe a certain similarity between the predicted and actual trajectories during the training process. As can be seen in Figure ~\ref{fig:forecast-overlays}, the trajectories predicted by the neural network align quite well within each segment but subsequently diverge. This explains the distorted shape of the two wings in Figure ~\ref{fig:butterfly_euler_training}. 
-
-
+The butterfly effect is a property of chaotic systems, reflecting their dependence on initial conditions. In our study, by implementing a neural ODE with an Euler ODE solver, we can observe a certain similarity between the predicted and actual trajectories during the training process. As can be seen in Figure ~\ref{fig:forecast-overlays}, the trajectories predicted by the neural network align quite well within each segment but subsequently diverge. This explains the distorted shape of the two wings in Figure ~\ref{fig:butterfly_euler_training}.  During the training process as seen in Figures ~\ref{fig:forecast-overlays} and  \ref{fig:butterfly_euler_training} the neural ODE learns the system's dynamics reasonably well. In the testing phase, although the two "wings" are visible in Figure ~\ref{fig:butterfly_euler_test}, their shape is highly distorted. This indicates that while the model performs well in its predictions, it only does so over a very short time span, after which it diverges. Since the system is sensitive to initial conditions, prediction errors are magnified at each step.
 
 
 
 \section{Conclusion}
 
-The Euler and Dopri5 ODE solvers offer the best performance in terms of describing the system's underlying dynamics. Both solvers align quite well at the beginning of each window, though they subsequently diverge (see Figure ~\ref{fig:forecast-overlays}). On the other hand, the Adam model showed the best performance across all the different noise levels, in terms of a low RMSE value (see Figure ~\ref{fig:forecast-rmse}).
- The results suggest that the choice of ODE solver can significantly impact the performance of Neural ODEs, especially in chaotic systems. Future work could explore more complex architectures and additional solvers to further improve the learning of the Lorenz system.
+The Euler and DOPRI5 ODE solvers offer the best performance in terms of describing the system's underlying dynamics. Both solvers align quite well at the beginning of each window, though they subsequently diverge (see Figure ~\ref{fig:forecast-overlays}). On the other hand, the Adam model showed the best performance across all the different noise levels, in terms of a low RMSE value (see Figure ~\ref{fig:forecast-rmse}).
+ The results suggest that the choice of ODE solver can significantly impact the performance of Neural ODEs, especially in chaotic systems. Aside from the solvers, we also observed that working with shorter segments during the training process can improve performance, although this is something we did not study in detail. Future work could explore more complex architectures and additional solvers to further improve the learning of the Lorenz system.  
+
+ 
 
 \bibliography{sources.bib}
 
