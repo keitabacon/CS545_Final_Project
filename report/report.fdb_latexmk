@@ -1,17 +1,17 @@
 # Fdb version 4
-["bibtex report"] 1797204311.44917 "report.aux" "report.bbl" "report" 1797204313.15339 0
+["bibtex report"] 1797210497.02902 "report.aux" "report.bbl" "report" 1797210568.75242 0
   "./sources.bib" 1797203518.96357 2682 1c0b23e529556bcf67f4eab6d3f36bca ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1797204312.86218 5477 1ecea6e93a1ce6cae34b347d2eb0ed03 "pdflatex"
+  "report.aux" 1797210568.45433 5477 1ecea6e93a1ce6cae34b347d2eb0ed03 "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1797204311.57384 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797204313.15356 0
+["pdflatex"] 1797210567.08156 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797210568.75267 0
   "../model_code/data/lorenz_forecast_overlay_noise_2.png" 1797154826.36926 147574 38c5b8148a676e11c5f649a2e4426e9d ""
   "../model_code/data/lorenz_forecast_overlay_pure.png" 1797154826.36985 129216 d53b77a67bd68a126c1593082406fe4c ""
   "../model_code/data/lorenz_forecast_rmse.png" 1797154826.37045 144196 b54d0d5e1a1cb7613bdcac4a5369db99 ""
-  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797204307.81494 20016 66e8a00c87363b6de9c88c34d1c051f0 ""
+  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797210566.8802 20042 d6688def1b4a2b68e1dd19916df11880 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -117,10 +117,10 @@
   "figures/intro_lorenz_plot.png" 1797154114.86067 53072 980c1d344dc87acbe77389a95b450d70 ""
   "figures/neuralODE.png" 1797203518.95932 93554 d46625d1843204117e96593b1cbd43d3 ""
   "lorenz_vector_fields_clean.png" 1797154826.37432 203596 4aee8c1daf6f38a23f7614d576694d8a ""
-  "report.aux" 1797204312.86218 5477 1ecea6e93a1ce6cae34b347d2eb0ed03 "pdflatex"
-  "report.bbl" 1797204311.57113 2513 6fb5b4d2106adc732ea5f1397157b973 "bibtex report"
-  "report.out" 1797204312.86327 1443 04104d087f0c7eefce0cd5bebd7f34f3 "pdflatex"
-  "report.tex" 1797204307.81494 20016 66e8a00c87363b6de9c88c34d1c051f0 ""
+  "report.aux" 1797210568.45433 5477 1ecea6e93a1ce6cae34b347d2eb0ed03 "pdflatex"
+  "report.bbl" 1797210497.18091 2513 6fb5b4d2106adc732ea5f1397157b973 "bibtex report"
+  "report.out" 1797210568.45497 1443 04104d087f0c7eefce0cd5bebd7f34f3 "pdflatex"
+  "report.tex" 1797210566.8802 20042 d6688def1b4a2b68e1dd19916df11880 ""
   (generated)
   "report.aux"
   "report.log"

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  13 DEC 2026 15:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  13 DEC 2026 17:09
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -357,12 +357,12 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 <figures/intro_lorenz_plot.png, id=74, 293.4162pt x 304.2567pt>
 File: figures/intro_lorenz_plot.png Graphic file (type png)
 <use figures/intro_lorenz_plot.png>
-Package pdftex.def Info: figures/intro_lorenz_plot.png  used on input line 60.
+Package pdftex.def Info: figures/intro_lorenz_plot.png  used on input line 66.
 (pdftex.def)             Requested size: 146.70773pt x 152.12798pt.
 <figures/intro_lorenz_component_plot.png, id=76, 414.8298pt x 328.8285pt>
 File: figures/intro_lorenz_component_plot.png Graphic file (type png)
 <use figures/intro_lorenz_component_plot.png>
-Package pdftex.def Info: figures/intro_lorenz_component_plot.png  used on input line 60.
+Package pdftex.def Info: figures/intro_lorenz_component_plot.png  used on input line 66.
 (pdftex.def)             Requested size: 207.41438pt x 164.41385pt.
 
 
@@ -371,12 +371,12 @@ Package pdftex.def Info: figures/intro_lorenz_component_plot.png  used on input 
 [3 <./figures/intro_lorenz_plot.png> <./figures/intro_lorenz_component_plot.png>]
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 116.
+               Default added (so using `tbp') on input line 122.
 
 <figures/neuralODE.png, id=103, 896.59969pt x 697.8572pt>
 File: figures/neuralODE.png Graphic file (type png)
 <use figures/neuralODE.png>
-Package pdftex.def Info: figures/neuralODE.png  used on input line 118.
+Package pdftex.def Info: figures/neuralODE.png  used on input line 124.
 (pdftex.def)             Requested size: 171.99922pt x 133.87206pt.
 
 
@@ -386,7 +386,7 @@ Package pdftex.def Info: figures/neuralODE.png  used on input line 118.
 <../model_code/data/lorenz_forecast_rmse.png, id=140, 578.16pt x 390.258pt>
 File: ../model_code/data/lorenz_forecast_rmse.png Graphic file (type png)
 <use ../model_code/data/lorenz_forecast_rmse.png>
-Package pdftex.def Info: ../model_code/data/lorenz_forecast_rmse.png  used on input line 187.
+Package pdftex.def Info: ../model_code/data/lorenz_forecast_rmse.png  used on input line 193.
 (pdftex.def)             Requested size: 395.60345pt x 267.03333pt.
 
 
@@ -394,17 +394,17 @@ Package pdftex.def Info: ../model_code/data/lorenz_forecast_rmse.png  used on in
 <../model_code/data/lorenz_forecast_overlay_pure.png, id=150, 578.16pt x 433.62pt>
 File: ../model_code/data/lorenz_forecast_overlay_pure.png Graphic file (type png)
 <use ../model_code/data/lorenz_forecast_overlay_pure.png>
-Package pdftex.def Info: ../model_code/data/lorenz_forecast_overlay_pure.png  used on input line 207.
+Package pdftex.def Info: ../model_code/data/lorenz_forecast_overlay_pure.png  used on input line 213.
 (pdftex.def)             Requested size: 210.70462pt x 158.02847pt.
 <../model_code/data/lorenz_forecast_overlay_noise_2.png, id=151, 578.16pt x 433.62pt>
 File: ../model_code/data/lorenz_forecast_overlay_noise_2.png Graphic file (type png)
 <use ../model_code/data/lorenz_forecast_overlay_noise_2.png>
-Package pdftex.def Info: ../model_code/data/lorenz_forecast_overlay_noise_2.png  used on input line 208.
+Package pdftex.def Info: ../model_code/data/lorenz_forecast_overlay_noise_2.png  used on input line 214.
 (pdftex.def)             Requested size: 210.70462pt x 158.02847pt.
 <lorenz_vector_fields_clean.png, id=154, 462.528pt x 397.485pt>
 File: lorenz_vector_fields_clean.png Graphic file (type png)
 <use lorenz_vector_fields_clean.png>
-Package pdftex.def Info: lorenz_vector_fields_clean.png  used on input line 253.
+Package pdftex.def Info: lorenz_vector_fields_clean.png  used on input line 259.
 (pdftex.def)             Requested size: 335.40308pt x 288.25111pt.
 
 
@@ -423,13 +423,13 @@ Package rerunfilecheck Info: File `report.out' has not changed.
 Here is how much of TeX's memory you used:
  10761 strings out of 473190
  164391 string characters out of 5715801
- 573840 words of memory out of 5000000
+ 574840 words of memory out of 5000000
  33837 multiletter control sequences out of 15000+600000
  568168 words of font info for 72 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,16n,79p,1308b,523s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb>
-Output written on report.pdf (9 pages, 939829 bytes).
+Output written on report.pdf (9 pages, 940107 bytes).
 PDF statistics:
  262 PDF objects out of 1000 (max. 8388607)
  202 compressed objects within 3 object streams
