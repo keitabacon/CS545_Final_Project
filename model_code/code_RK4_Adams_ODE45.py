@@ -10,6 +10,7 @@ import pandas as pd
 from autograd import make_vjp
 import matplotlib.pyplot as plt
 from juliacall import Main as jl
+from itertools import pairwise
 
 #get needed solvers from Julia
 jl.seval("using OrdinaryDiffEqLowOrderRK: RK4, DP5; using OrdinaryDiffEqAdamsBashforthMoulton: VCAB4")
@@ -83,8 +84,8 @@ def pack_aug_state(aug_state_vector):
 def aug_dynamics(daug, aug_state_vector, p, t):
     z, a, p_state = pack_aug_state(np.asarray(aug_state_vector))
     #get jacobian-vector products for aug_dynamics
-    df_neural_du, out_u = make_vjp(f_neural, argnum = 0)(z, p_state, t)
-    df_neural_dp, out_p = make_vjp(f_neural, argnum = 1)(z, p_state, t)
+    df_neural_du, ___ = make_vjp(f_neural, argnum = 0)(z, p_state, t)
+    df_neural_dp, ___ = make_vjp(f_neural, argnum = 1)(z, p_state, t)
     N = len(aug_state_vector)
     daug_vector = unpack_aug_state(f_neural(z, p, t), df_neural_du(-a), df_neural_dp(-a))
     for i in range(N): #Julia in-place needs this format.
@@ -107,10 +108,10 @@ def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
     s0 = unpack_aug_state(final_state, dL_dutf, (np.zeros_like(input_weights), np.zeros_like(input_bias), np.zeros_like(hidden_weights), np.zeros_like(hidden_bias)))
     tspan = (tf, t0) #want to **backward** solve, not forward solve
     backsolve_prob = ode.ODEProblem(aug_dynamics, s0, tspan, p)
-    backsolve_sol = ode.solve(backsolve_prob, solver)
-    backsolve_array = np.append(np.transpose([np.asarray(backsolve_sol.t)]), np.asarray(ode.transpose(ode.stack(backsolve_sol.u))), axis = 1)
-    aug_state_0 = backsolve_array[-1, 1:] #get state at t0
-    ut0, dL_dut0, dL_dp = pack_aug_state(aug_state_0)
+    backsolve_sol = ode.solve(backsolve_prob, solver, saveat = 0.001)
+    backsolve_array = np.asarray(ode.transpose(ode.stack(backsolve_sol.u)))
+    aug_state_0 = backsolve_array[-1, :] #get state at t0
+    ___, dL_dut0, dL_dp = pack_aug_state(aug_state_0)
     return dL_dut0, dL_dp
 
 def loss(pred_traj_ts, compared_data, input_weights, hidden_weights):
@@ -131,9 +132,9 @@ def adam_optimizer(weights, past_m, past_v, dL_dp, it, alpha = 0.01, beta_1 = 0.
     v = beta_2 * past_v + (1-beta_2) * dL_dp ** 2 #second moment (variance) estimate
     #bias corrections
     m_hat = m / (1 - beta_1 ** it)
-    v_hat = v / ((1 - beta_2 ** it) if ((1 - beta_2 ** it) > 5e-4) else 5e-4) # prevent overflow
+    v_hat = v / (1 - beta_2 ** it)
     updated_weights = weights - alpha * m_hat / (np.sqrt(v_hat) + eps)
-    return updated_weights, m_hat, v_hat
+    return updated_weights, m, v
 
 
 def train_neural_ODE(data, t0, tf, solver, num_epochs):
@@ -173,6 +174,9 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
     hidden_bias_m = np.zeros_like(hidden_bias)
     hidden_bias_v = np.zeros_like(hidden_bias)
 
+    #reverse mode derivative steps
+    reverse_mode_indices = [int(np.floor(frac * (N-1))) for frac in np.linspace(1, 0, 7)]
+
     #training
     for epoch in range(num_epochs):
         #forward pass
@@ -184,14 +188,18 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
         pred_traj_ts_denormal[["x", "y", "z"]] = pred_traj_ts_denormal[["x", "y", "z"]] * sigma_data + mu_data #denormalized data for loss calculation
         
         #compute loss
-        current_loss = loss(pred_traj_ts_denormal, train_data)
+        current_loss = loss(pred_traj_ts_denormal, train_data, input_weights, hidden_weights)
         losses[epoch] = current_loss #add loss to list of losses
 
         #backward pass
-        #reverse-mode derivative (algorithm 1, Chen 2018)
-        current_final_state = pred_traj_ts.to_numpy()[-1, 1:]
-        current_dL_dutf = (2/N)*(current_final_state - train_data_normalized_final)
-        dL_dut0, dL_dp = reverse_mode_derivative(p, t0, tf, current_final_state, current_dL_dutf, solver)
+        #reverse-mode derivative (algorithm 1, Chen 2018), repeated for a few intermediate time steps since loss derivative depends on the states.
+        for tf_index, t0_index in pairwise(reverse_mode_indices):
+            current_final_state = pred_traj_ts_denormal.to_numpy()[tf_index, 1:]
+            if (tf_index == N - 1):
+                current_dL_dutf = (2/N)*(current_final_state - train_data[tf_index, 1:]) #analytically computed derivative for first timestep
+            current_tf = forward_sol.t[tf_index]
+            current_t0 = forward_sol.t[t0_index]
+            current_dL_dutf, dL_dp = reverse_mode_derivative(p, current_t0, current_tf, current_final_state, current_dL_dutf, solver)
         dL_dinput_weights, dL_dinput_bias, dL_dhidden_weights, dL_dhidden_bias = dL_dp
 
         #weight and bias updates

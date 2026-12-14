@@ -1,4 +1,4 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{8}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,14 +10,9 @@ Waleed Ahmed.
 \newblock Matlab/ode45 for differential equations and engineering applications: Advantages and disadvantages.
 \newblock 03 2012.
 
-\bibitem[Chen et~al.(2018)Chen, Rubanova, Bettencourt, and Duvenaud]{chen2018}
+\bibitem[Chen et~al.(2018)Chen, Rubanova, Bettencourt, and Duvenaud]{chen2026neuralordinarydifferentialequations}
 Ricky T.~Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud.
-\newblock Neural ordinary differential equations.
-\newblock In \emph{Proceedings of the 32nd International Conference on Neural Information Processing Systems}, NIPS'18, page 6572–6583, Red Hook, NY, USA, 2018. Curran Associates Inc.
-
-\bibitem[Chen et~al.(2026)Chen, Rubanova, Bettencourt, and Duvenaud]{chen2026neuralordinarydifferentialequations}
-Ricky T.~Q. Chen, Yulia Rubanova, Jesse Bettencourt, and David Duvenaud.
-\newblock Neural ordinary differential equations, 2026.
+\newblock Neural ordinary differential equations, 2018.
 \newblock URL \url{https://arxiv.org/abs/1806.07366}.
 
 \bibitem[Karimov et~al.(2017)Karimov, Butusov, and Tutueva]{Karinov2017}
@@ -26,13 +21,9 @@ Artur Karimov, Denis Butusov, and Aleksandra Tutueva.
 \newblock pages 440--444, 01 2017.
 \newblock \doi{10.1109/EIConRus.2017.7910586}.
 
-\bibitem[Kashyap et~al.(2024{\natexlab{a}})Kashyap, Dandekar, Dandekar, and Panat]{Sameera2024}
-Sameera Kashyap, Raj Dandekar, Rajat Dandekar, and Sreedath Panat.
-\newblock Modeling chaotic lorenz ode system using scientific machine learning, 10 2024{\natexlab{a}}.
-
-\bibitem[Kashyap et~al.(2024{\natexlab{b}})Kashyap, Dandekar, Dandekar, and Panat]{kashyap2024modelingchaoticlorenzode}
+\bibitem[Kashyap et~al.(2024)Kashyap, Dandekar, Dandekar, and Panat]{kashyap2024modelingchaoticlorenzode}
 Sameera~S Kashyap, Raj~Abhijit Dandekar, Rajat Dandekar, and Sreedath Panat.
-\newblock Modeling chaotic lorenz ode system using scientific machine learning, 2024{\natexlab{b}}.
+\newblock Modeling chaotic lorenz ode system using scientific machine learning, 2024.
 \newblock URL \url{https://arxiv.org/abs/2410.06452}.
 
 \bibitem[Kingma and Ba(2015)]{kingma2015adam}
@@ -50,5 +41,13 @@ Bernd~J. Schroers.
 Steven Strogatz.
 \newblock \emph{Chapter 9: Lorenz Equations}, page 337–375.
 \newblock CRC Press, 3 edition, 2024.
+
+\bibitem[van Tegelen et~al.(2025)van Tegelen, van Voorn, Athanasiadis, and van Heijster]{Tegelen2025}
+Eva van Tegelen, George van Voorn, Ioannis~N. Athanasiadis, and Peter van Heijster.
+\newblock Neural ordinary differential equations for learning and extrapolating system dynamics across bifurcations.
+\newblock \emph{Chaos: An Interdisciplinary Journal of Nonlinear Science}, 35\penalty0 (10):\penalty0 101103, 10 2025.
+\newblock ISSN 1054-1500.
+\newblock \doi{10.1063/5.0288264}.
+\newblock URL \url{https://doi.org/10.1063/5.0288264}.
 
 \end{thebibliography}

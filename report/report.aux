@@ -1,44 +1,53 @@
 \relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
 \bibstyle{plainnat}
 \citation{chen2026neuralordinarydifferentialequations}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Roles and GH Contributions}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Introduction}{1}{section.2}\protected@file@percent }
 \citation{Strogatz_2024}
 \citation{kashyap2024modelingchaoticlorenzode}
 \citation{Strogatz_2024}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{}\protected@file@percent }
-\newlabel{Lorenz_eq}{{1}{1}{}{equation.1}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Phase portrait and component plots of a chaotic Lorenz system with initial condition $(x_0, y_0, z_0) = (1, 0, 0)$ and parameters $\sigma = 10, \rho = 28$, and $\beta = 7/3$. The ``butterfly wings'' on the left are known as the \textbf  {strange attractor}. As can be seen in the component plots, the oscillations happen unpredictably and aperiodically.}}{2}{}\protected@file@percent }
-\newlabel{fig:Lorenz_plot}{{1}{2}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Methodology}{2}{}\protected@file@percent }
 \citation{kashyap2024modelingchaoticlorenzode}
-\citation{chen2018}
-\citation{Sameera2024}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Data}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Neural ODE}{3}{}\protected@file@percent }
+\newlabel{Lorenz_eq}{{1}{2}{Introduction}{equation.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Methodology}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Data}{2}{subsection.3.1}\protected@file@percent }
+\citation{chen2026neuralordinarydifferentialequations}
+\citation{kashyap2024modelingchaoticlorenzode}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Phase portrait and component plots of a chaotic Lorenz system with initial condition $(x_0, y_0, z_0) = (1, 0, 0)$ and parameters $\sigma = 10, \rho = 28$, and $\beta = 7/3$. The ``butterfly wings'' on the left are known as the \textbf  {strange attractor}. As can be seen in the component plots, the oscillations happen unpredictably and aperiodically.}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:Lorenz_plot}{{1}{3}{Phase portrait and component plots of a chaotic Lorenz system with initial condition $(x_0, y_0, z_0) = (1, 0, 0)$ and parameters $\sigma = 10, \rho = 28$, and $\beta = 7/3$. The ``butterfly wings'' on the left are known as the \textbf {strange attractor}. As can be seen in the component plots, the oscillations happen unpredictably and aperiodically}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Neural ODE}{3}{subsection.3.2}\protected@file@percent }
 \citation{kingma2015adam}
+\citation{Tegelen2025}
+\citation{Tegelen2025}
 \citation{Schroers_2011}
 \citation{Schroers_2011}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}ODE solvers}{4}{subsection.3.3}\protected@file@percent }
 \citation{Ahmed2012}
 \citation{Karinov2017}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}ODE solvers}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Results}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Forecast accuracy}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Effect of noise on forecast trajectories}{5}{}\protected@file@percent }
-\newlabel{fig:forecast-rmse}{{3.1}{6}{}{subsection.3.1}{}}
-\newlabel{fig:forecast-overlays}{{3.2}{6}{}{subsection.3.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces RMSE at a forecast lead time of 1.0. The three Julia implementations agree to two decimal places.}}{6}{}\protected@file@percent }
-\newlabel{tab:endpoint-rmse}{{1}{6}{}{table.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Learned vector fields}{7}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Directions given by the Lorenz equations and predicted by three models trained on clean data. The arrows show how $x$ and $y$ change at $z=25$.}}{7}{}\protected@file@percent }
-\newlabel{fig:vector-fields}{{2}{7}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Neural ODE:} It is trained on Lorenz trajectory data. The network approximates the system's time derivatives, which an ODE solver integrates to obtain the predicted trajectories. Note: Illustration taken from \citep  {Tegelen2025}}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:neural_ode}{{2}{5}{\textbf {Neural ODE:} It is trained on Lorenz trajectory data. The network approximates the system's time derivatives, which an ODE solver integrates to obtain the predicted trajectories. Note: Illustration taken from \citep {Tegelen2025}}{figure.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{6}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Forecast accuracy}{6}{subsection.4.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces RMSE vs forecast time for different ODE solvers.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:forecast-rmse}{{3}{6}{RMSE vs forecast time for different ODE solvers}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Effect of noise on forecast trajectories}{7}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces State variables $x,y,z$ versus forecast time}}{7}{figure.4}\protected@file@percent }
+\newlabel{fig:forecast-overlays}{{4}{7}{State variables $x,y,z$ versus forecast time}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Learned vector fields}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces RMSE at a forecast lead time of 1.0. The three Julia implementations agree to two decimal places.}}{8}{table.1}\protected@file@percent }
+\newlabel{tab:endpoint-rmse}{{1}{8}{RMSE at a forecast lead time of 1.0. The three Julia implementations agree to two decimal places}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Directions given by the Lorenz equations and predicted by three models trained on clean data. The arrows show how $x$ and $y$ change at $z=25$.}}{8}{figure.5}\protected@file@percent }
+\newlabel{fig:vector-fields}{{5}{8}{Directions given by the Lorenz equations and predicted by three models trained on clean data. The arrows show how $x$ and $y$ change at $z=25$}{figure.5}{}}
 \bibdata{sources.bib}
 \bibcite{Ahmed2012}{{1}{2012}{{Ahmed}}{{}}}
-\bibcite{chen2018}{{2}{2018}{{Chen et~al.}}{{Chen, Rubanova, Bettencourt, and Duvenaud}}}
-\bibcite{chen2026neuralordinarydifferentialequations}{{3}{2026}{{Chen et~al.}}{{Chen, Rubanova, Bettencourt, and Duvenaud}}}
-\bibcite{Karinov2017}{{4}{2017}{{Karimov et~al.}}{{Karimov, Butusov, and Tutueva}}}
-\bibcite{Sameera2024}{{5}{2024{a}}{{Kashyap et~al.}}{{Kashyap, Dandekar, Dandekar, and Panat}}}
-\bibcite{kashyap2024modelingchaoticlorenzode}{{6}{2024{b}}{{Kashyap et~al.}}{{Kashyap, Dandekar, Dandekar, and Panat}}}
-\bibcite{kingma2015adam}{{7}{2015}{{Kingma and Ba}}{{}}}
-\bibcite{Schroers_2011}{{8}{2011}{{Schroers}}{{}}}
-\bibcite{Strogatz_2024}{{9}{2024}{{Strogatz}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusion}{8}{}\protected@file@percent }
-\gdef \@abspage@last{8}
+\bibcite{chen2026neuralordinarydifferentialequations}{{2}{2018}{{Chen et~al.}}{{Chen, Rubanova, Bettencourt, and Duvenaud}}}
+\bibcite{Karinov2017}{{3}{2017}{{Karimov et~al.}}{{Karimov, Butusov, and Tutueva}}}
+\bibcite{kashyap2024modelingchaoticlorenzode}{{4}{2024}{{Kashyap et~al.}}{{Kashyap, Dandekar, Dandekar, and Panat}}}
+\bibcite{kingma2015adam}{{5}{2015}{{Kingma and Ba}}{{}}}
+\bibcite{Schroers_2011}{{6}{2011}{{Schroers}}{{}}}
+\bibcite{Strogatz_2024}{{7}{2024}{{Strogatz}}{{}}}
+\bibcite{Tegelen2025}{{8}{2025}{{van Tegelen et~al.}}{{van Tegelen, van Voorn, Athanasiadis, and van Heijster}}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusion}{9}{section.5}\protected@file@percent }
+\gdef \@abspage@last{9}

@@ -24,11 +24,12 @@
 \maketitle
 
 \section{Roles and GH Contributions}
-Paulino Pecher: Neural ODE implementation, and Methodology section.\\
-Ashlynn Pilger: ODE solver implementation, and Introduction section.\\
-Keita Bacon: Data generation, Graphs and plots, Results section.\\
-
-Github Repository: \url{https://github.com/keitabacon/CS545_Final_Project}
+\begin{itemize}
+    \item Paulino Pecher: Neural ODE Euler and DOPRI5 implementation, and Methodology section.
+    \item Ashlynn Pilger: Data generation, Neural ODE RK4, Adams, ODE45 implementation with \texttt{diffeqpy} (Julia backend), and Introduction section.
+    \item Keita Bacon: Data generation, Graphs and plots, Results section.
+\end{itemize}
+\noindent Github Repository: \url{https://github.com/keitabacon/CS545_Final_Project}
 
 \section{Introduction}
 Often it can be difficult, if not impossible, to find an analytic form for the vector field $\mathbf{f}$ of a dynamical system $\dot{\mathbf{x}}=\mathbf{f}(t,\mathbf{x})$ of coupled ordinary differential equations (ODEs) that represents a complex phenomenon to suitable precision. This becomes more challenging when the underlying system is chaotic and/or when the data is noisy, which is often the case if our desire is to model a real-world complex system. Therefore, in the last few years, there have been multiple algorithms developed to learn the vector field of the underlying dynamical system hidden in an observed time series. The method we will focus on in this paper is the method of Neural ODEs, introduced in 2018 by \citeauthor{chen2026neuralordinarydifferentialequations}
@@ -114,7 +115,7 @@ where $g_t$ represents the gradient of the loss with respect to $\theta$, $\beta
 
 \begin{figure}[]
     \centering
-    \includegraphics[width=0.4\textwidth]{report/figures/neuralODE.png}
+    \includegraphics[width=0.4\textwidth]{figures/neuralODE.png}
     \caption{\textbf{Neural ODE:} It is trained on Lorenz trajectory data. The network approximates the system's time derivatives, which an ODE solver integrates to obtain the predicted trajectories. Note: Illustration taken from \citep{Tegelen2025}}
     \label{fig:neural_ode}
 \end{figure}
@@ -268,8 +269,6 @@ in the $x$--$y$ plane at $z=25$.
 The Euler and Dopri5 ODE solvers offer the best performance in terms of describing the system's underlying dynamics. Both solvers align quite well at the beginning of each window, though they subsequently diverge (see Figure ~\ref{fig:forecast-overlays}). On the other hand, the Adam model showed the best performance across all the different noise levels, in terms of a low RMSE value (see Figure ~\ref{fig:forecast-rmse}).
  The results suggest that the choice of ODE solver can significantly impact the performance of Neural ODEs, especially in chaotic systems. Future work could explore more complex architectures and additional solvers to further improve the learning of the Lorenz system.
 
-
-\nocite{}
 \bibliography{sources.bib}
 
 \end{document}
