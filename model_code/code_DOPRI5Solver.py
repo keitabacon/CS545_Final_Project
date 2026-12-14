@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from plotting_exports import save_plotting_data
 
 
-##  Description: This is the code for a neural ODE, using dopr55 for integration and Adam as the optimizer.
+##  Description: This is the code for a neural ODE, using dopri8 for integration and Adam as the optimizer.
 ## As well we use Pytorch library
 
 torch.set_default_dtype(torch.float64) 
@@ -22,7 +22,8 @@ H = 40     # hidden neurons
 ##################################
 ## Load data
 
-data_dir = "model_code/data"
+print("Executting")
+data_dir = "C:/Users/ajiqu/OneDrive/Documents/PSU2026/Fall2026/ML/Final_project_ml/CS545_Final_Project/model_code/data"
 df = pd.read_csv(f"{data_dir}/lorenz_data_pure.csv")
 
 t = df["t"].values
@@ -121,7 +122,7 @@ RTOL = 1e-5 ## relative tolerance
 ATOL = 1e-6  ## absolute tolerance
 
 METHOD = "dopri5" ## The ODE solver
-
+#METHOD = "dopri8"
 
 def forward(f, z0, n_steps=L):  ##  The function that gives the slopes (neural ODE), initial state, 
                                 ##number of time steps to integrate
@@ -189,8 +190,15 @@ for it in range(1, 3001): ## 3001
 
     list_loss.append(loss.item())
 
-    #if it % 100 == 0:
-        #print(f"iter {it:4d} | loss {loss.item():.4e}")
+
+
+###########################
+## Join segments (used ofr plotting)
+
+def join_segments(W, J): ## Drop reapeated last data point for each segment
+    
+    body = W[:J, :-1].reshape(-1, d)         
+    return np.vstack([body, W[J - 1, -1]])    
 
  
 #######################################
@@ -235,6 +243,40 @@ plt.savefig("lorenz_evaluation_pytorch.png", dpi=130)
 plt.close()
 
 
+
+######################################
+# Lorenz butterfly attractor for the test  data
+
+J = 20     ## Refers to the number of segments ot join
+
+
+truth_J = join_segments(Xtr, J)  
+pred_J  = join_segments(pred, J)    
+
+######################################
+## 3D butterfly over the same segments
+
+fig = plt.figure(figsize=(13, 6))
+for n, (traj, title, col) in enumerate([(truth_J, " Data (True)", "k"),
+                                        (pred_J, "Neural ODE prediction (testing process)", "C0")]):
+    ax = fig.add_subplot(1, 2, n + 1, projection="3d")
+    ax.plot(traj[:, 0], traj[:, 1], traj[:, 2], color=col, lw=0.6)
+    ax.set_xlim(truth_J[:, 0].min(), truth_J[:, 0].max())
+    ax.set_ylim(truth_J[:, 1].min(), truth_J[:, 1].max())
+    ax.set_zlim(truth_J[:, 2].min(), truth_J[:, 2].max())
+    ax.set_xlabel("x") 
+    ax.set_ylabel("y")
+    ax.set_zlabel("z")
+    ax.set_title(title)
+    ax.view_init(elev=25, azim=-60)
+
+plt.tight_layout()
+
+plt.savefig("dopri5_lorenz_butterfly_test.png", dpi=130)
+plt.close()
+
+
+
 #######################################
 ## Plot for one training segment
 
@@ -268,4 +310,52 @@ plt.legend()
 plt.tight_layout()
 plt.savefig("lorenz_training_fit_pytorch.png", dpi=130)
 plt.close()
+
+
+######################################
+# Lorenz butterfly attractor for the training data
+
+J = 79     ## Refers to the number of segments ot join
+
+
+
+truth_J = join_segments(Xtr, J)  
+pred_J  = join_segments(pred, J)   
+
+######################################
+## 3D butterfly over the same segments
+
+fig = plt.figure(figsize=(13, 6))
+for n, (traj, title, col) in enumerate([(truth_J, "Training data (True)", "k"),
+                                        (pred_J, "Neural ODE prediction (training process)", "C0")]):
+    ax = fig.add_subplot(1, 2, n + 1, projection="3d")
+    ax.plot(traj[:, 0], traj[:, 1], traj[:, 2], color=col, lw=0.6)
+    ax.set_xlim(truth_J[:, 0].min(), truth_J[:, 0].max())
+    ax.set_ylim(truth_J[:, 1].min(), truth_J[:, 1].max())
+    ax.set_zlim(truth_J[:, 2].min(), truth_J[:, 2].max())
+    ax.set_xlabel("x")
+    ax.set_ylabel("y")
+    ax.set_zlabel("z")
+    ax.set_title(title)
+    ax.view_init(elev=25, azim=-60)
+
+plt.tight_layout()
+
+plt.savefig("dopri5_lorenz_butterfly_training.png", dpi=130)
+plt.close()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
