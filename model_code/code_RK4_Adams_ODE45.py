@@ -45,7 +45,7 @@ def f_neural(u, p, t):
     input_weights, input_bias, hidden_weights, hidden_bias = p
     input_data = np.concatenate([u, [t]]) #state variables, time, and bias
     hidden_layer_values = sigmoid(input_weights @ input_data + input_bias) #input to hidden units, with bias
-    du = sigmoid(hidden_weights @ hidden_layer_values + hidden_bias)
+    du = hidden_weights @ hidden_layer_values + hidden_bias
 
     return du
 
@@ -108,14 +108,13 @@ def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
     s0 = unpack_aug_state(final_state, dL_dutf, (np.zeros_like(input_weights), np.zeros_like(input_bias), np.zeros_like(hidden_weights), np.zeros_like(hidden_bias)))
     tspan = (tf, t0) #want to **backward** solve, not forward solve
     backsolve_prob = ode.ODEProblem(aug_dynamics, s0, tspan, p)
-    backsolve_sol = ode.solve(backsolve_prob, solver, saveat = 0.001)
+    backsolve_sol = ode.solve(backsolve_prob, solver)
     backsolve_array = np.asarray(ode.transpose(ode.stack(backsolve_sol.u)))
     aug_state_0 = backsolve_array[-1, :] #get state at t0
     ___, dL_dut0, dL_dp = pack_aug_state(aug_state_0)
     return dL_dut0, dL_dp
 
 def loss(pred_traj_ts, compared_data, input_weights, hidden_weights):
-    pred_traj_ts = pred_traj_ts.to_numpy()
     N = np.shape(pred_traj_ts)[0] #number of time steps to compare
     L = np.sum([np.linalg.norm(pred_traj_ts[i, 1:] - compared_data[i, 1:])**2 for i in range(N)]) / N + np.linalg.norm(input_weights) ** 2 + np.linalg.norm(hidden_weights) ** 2
     return L
@@ -137,7 +136,7 @@ def adam_optimizer(weights, past_m, past_v, dL_dp, it, alpha = 0.01, beta_1 = 0.
     return updated_weights, m, v
 
 
-def train_neural_ODE(data, t0, tf, solver, num_epochs):
+def train_neural_ODE(data, t0, tf, solver, max_epochs):
     #initialize neural net weights and biases. sample from Unif(-0.5, 0.5) distribution
     input_weights = np.random.random_sample((H, 4)) - 0.5
     input_bias = np.random.random_sample(H) - 0.5 
@@ -153,7 +152,6 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
     mu_data = data.to_numpy()[:, 1:].mean(axis = 0)
     sigma_data = data.to_numpy()[:, 1:].std(axis = 0)
     train_data_normalized = np.append(np.transpose([train_data[:, 0]]), (train_data[:, 1:] - mu_data) / sigma_data, axis = 1) #normalized data
-    train_data_normalized_final = train_data_normalized[-1, 1:] #final train data point needed for reverse mode differentiation algorithm
 
     #initialize timespan for integration
     tspan = (t0, tf)
@@ -162,7 +160,10 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
     u0 = train_data_normalized[0, 1:]
 
     #initialize list of losses
-    losses = np.zeros(num_epochs)
+    losses = []
+
+    #initialize epoch
+    epoch = 0
 
     #initialize 1st and 2nd moments for Adams optimizer
     input_weights_m = np.zeros_like(input_weights)
@@ -174,39 +175,48 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
     hidden_bias_m = np.zeros_like(hidden_bias)
     hidden_bias_v = np.zeros_like(hidden_bias)
 
-    #reverse mode derivative steps
-    reverse_mode_indices = [int(np.floor(frac * (N-1))) for frac in np.linspace(1, 0, 7)]
+    reverse_time_indices = [int(frac*(N-1)) for frac in np.linspace(1, 0, 10)]
 
     #training
-    for epoch in range(num_epochs):
+    while (len(losses) < 2) or (np.abs(losses[-1] - losses[-2]) > 1e-4) or (epoch < max_epochs - 1):
         #forward pass
         p = (input_weights, input_bias, hidden_weights, hidden_bias)
         forward_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p)
         forward_sol = ode.solve(forward_ODEProblem, solver, saveat = dt)
-        pred_traj_ts = ode_sol_to_df(forward_sol)
-        pred_traj_ts_denormal = pred_traj_ts 
-        pred_traj_ts_denormal[["x", "y", "z"]] = pred_traj_ts_denormal[["x", "y", "z"]] * sigma_data + mu_data #denormalized data for loss calculation
+        pred_traj_ts = ode_sol_to_df(forward_sol).to_numpy()
         
         #compute loss
-        current_loss = loss(pred_traj_ts_denormal, train_data, input_weights, hidden_weights)
-        losses[epoch] = current_loss #add loss to list of losses
+        current_loss = loss(pred_traj_ts, train_data_normalized, input_weights, hidden_weights)
+        print(current_loss)
+        losses = np.append(losses, [current_loss]) #add loss to list of losses
 
         #backward pass
-        #reverse-mode derivative (algorithm 1, Chen 2018), repeated for a few intermediate time steps since loss derivative depends on the states.
-        for tf_index, t0_index in pairwise(reverse_mode_indices):
-            current_final_state = pred_traj_ts_denormal.to_numpy()[tf_index, 1:]
-            if (tf_index == N - 1):
-                current_dL_dutf = (2/N)*(current_final_state - train_data[tf_index, 1:]) #analytically computed derivative for first timestep
+        #reverse-mode derivative (algorithm 1, Chen et al. 2018), adjusted for some intermediate time steps since loss derivative depends on the states. 
+        #(several intermediate time steps are skipped to save computational cost)
+        #initialize dL_dp
+        dL_dp = (np.zeros_like(input_weights), np.zeros_like(input_bias), np.zeros_like(hidden_weights), np.zeros_like(hidden_bias))
+        #initialize gradient
+        current_dL_dutf = (2/N) * (pred_traj_ts[-1, 1:] - train_data_normalized[-1, 1:])
+        for tf_index, t0_index in pairwise(reverse_time_indices):
+            current_final_state  = pred_traj_ts[tf_index, 1:]
             current_tf = forward_sol.t[tf_index]
             current_t0 = forward_sol.t[t0_index]
-            current_dL_dutf, dL_dp = reverse_mode_derivative(p, current_t0, current_tf, current_final_state, current_dL_dutf, solver)
+            dL_dutf_update, dL_dp_update = reverse_mode_derivative(p, current_t0, current_tf, current_final_state, current_dL_dutf, solver)
+            local_loss_grad = (2/N) * (pred_traj_ts[t0_index, 1:] - train_data_normalized[t0_index, 1:])
+            current_dL_dutf = local_loss_grad + dL_dutf_update
+            dL_dp = tuple(g + g_up for g, g_up in zip(dL_dp, dL_dp_update))
         dL_dinput_weights, dL_dinput_bias, dL_dhidden_weights, dL_dhidden_bias = dL_dp
+
+        #adding analytic weight portions of derivative
+        dL_dinput_weights += 2 * input_weights 
+        dL_dhidden_weights += 2 * hidden_weights 
 
         #weight and bias updates
         input_weights, input_weights_m, input_weights_v = adam_optimizer(input_weights, input_weights_m, input_weights_v, dL_dinput_weights, epoch + 1)
         input_bias, input_bias_m, input_bias_v = adam_optimizer(input_bias, input_bias_m, input_bias_v, dL_dinput_bias, epoch + 1)
         hidden_weights, hidden_weights_m, hidden_weights_v = adam_optimizer(hidden_weights, hidden_weights_m, hidden_weights_v, dL_dhidden_weights, epoch + 1)
         hidden_bias, hidden_bias_m, hidden_bias_v = adam_optimizer(hidden_bias, hidden_bias_m, hidden_bias_v, dL_dhidden_bias, epoch + 1)
+        epoch += 1
 
     input_weights_final = input_weights
     input_bias_final = input_bias
@@ -217,6 +227,7 @@ def train_neural_ODE(data, t0, tf, solver, num_epochs):
     final_sol = ode.solve(final_ODEProblem, solver, saveat = dt)
     final_ts = ode_sol_to_df(final_sol)
     final_ts[["x", "y", "z"]] = final_ts[["x", "y", "z"]] * sigma_data + mu_data #denormalize final solution
+    print(f"Converged in {epoch + 1} epochs.")
 
     return losses, final_ts, p_final
 
@@ -225,17 +236,18 @@ def test_neural_ODE(data, t0, tf, p_final, solver):
     test_data = data.loc[(data.t >= t0) & (data.t <= tf)].to_numpy()
     mu_data = data[:, 1:].to_numpy().mean(axis = 0)
     sigma_data = data[:, 1:].to_numpy().std(axis = 0)
-    test_data_normalized = np.append(np.transpose([test_data[:, 0]]), (test_data[:, 1:] - mu_data) / sigma_data, axis = 1) #normalized data
+    test_data_normalized = np.append(np.transpose([test_data.to_numpy()[:, 0]]), (test_data.to_numpy()[:, 1:] - mu_data) / sigma_data, axis = 1) #normalized data
 
     #solve the ODE over segment [t0, tf]
     u0 = test_data_normalized[0, 1:]
     tspan = (t0, tf)
-    test_ODEProblem = ode.ODEProblem(f_neural, u0, tspan, p_final)
+    test_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p_final)
     test_sol = ode.solve(test_ODEProblem, solver, saveat = dt)
-    test_sol_df = ode_sol_to_df(test_sol, mu = mu_data, sigma = sigma_data) #denormalize and convert to data frame
+    test_sol_df = ode_sol_to_df(test_sol)
+    test_sol_df[["x", "y", "z"]] = test_sol_df[["x", "y", "z"]] * sigma_data + mu_data
 
     #compute loss
-    test_loss = loss(test_sol_df, test_data)
+    test_loss = loss(test_sol_df.to_numpy(), test_data)
     return test_loss, test_sol_df
 
 def plot_segment_trajectories(pred_ts, t0, tf):
