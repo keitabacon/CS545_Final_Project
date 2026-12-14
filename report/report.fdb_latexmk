@@ -2,16 +2,16 @@
 ["bibtex report"] 0 "report.aux" "report.bbl" "report" 0 -1
   "./sources.bib" 1797203518.96357 2682 1c0b23e529556bcf67f4eab6d3f36bca ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "report.aux" 1797214367.45813 6608 29cc2a259a4ec7d1116f8bdc31281e51 "pdflatex"
+  "report.aux" 1797216799.94861 6699 9df83c9b24e595a65e9c73a2a4090d1f "pdflatex"
   (generated)
   "report.bbl"
   "report.blg"
   (rewritten before read)
-["pdflatex"] 1797214366.09549 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797214367.82957 2
+["pdflatex"] 1797216798.60136 "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" "report.pdf" "report" 1797216800.28858 2
   "../model_code/data/lorenz_forecast_overlay_noise_2.png" 1797154826.36926 147574 38c5b8148a676e11c5f649a2e4426e9d ""
   "../model_code/data/lorenz_forecast_overlay_pure.png" 1797154826.36985 129216 d53b77a67bd68a126c1593082406fe4c ""
   "../model_code/data/lorenz_forecast_rmse.png" 1797154826.37045 144196 b54d0d5e1a1cb7613bdcac4a5369db99 ""
-  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797214363.8736 21349 1789681a8c38d6b1cb9ec8a0da0bdf32 ""
+  "/Users/blakedylanpilger/Documents/CS 545 Machine Learning/CS545_Final_Project/report/report.tex" 1797216796.36147 22308 e002852b3722c22099437ad0372ea0e3 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/tcrm1000.tfm" 1136768653 1536 e07581a4bb3136ece9eeb4c3ffab8233 ""
@@ -117,10 +117,10 @@
   "figures/intro_lorenz_plot.png" 1797154114.86067 53072 980c1d344dc87acbe77389a95b450d70 ""
   "figures/neuralODE.png" 1797203518.95932 93554 d46625d1843204117e96593b1cbd43d3 ""
   "lorenz_vector_fields_clean.png" 1797154826.37432 203596 4aee8c1daf6f38a23f7614d576694d8a ""
-  "report.aux" 1797214367.45813 6608 29cc2a259a4ec7d1116f8bdc31281e51 "pdflatex"
+  "report.aux" 1797216799.94861 6699 9df83c9b24e595a65e9c73a2a4090d1f "pdflatex"
   "report.bbl" 1797210497.18091 2513 6fb5b4d2106adc732ea5f1397157b973 "bibtex report"
-  "report.out" 1797214367.4589 1607 8ff1ef5556617898302639a45efc460f "pdflatex"
-  "report.tex" 1797214363.8736 21349 1789681a8c38d6b1cb9ec8a0da0bdf32 ""
+  "report.out" 1797216799.94942 1607 8ff1ef5556617898302639a45efc460f "pdflatex"
+  "report.tex" 1797216796.36147 22308 e002852b3722c22099437ad0372ea0e3 ""
   "report/figures/lorenz_butterfly_test.png" 0 -1 0 ""
   "report/figures/lorenz_butterfly_training.png" 0 -1 0 ""
   (generated)
