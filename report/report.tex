@@ -94,7 +94,7 @@ The vector field $f_\theta$ is parameterized by a multilayer perceptron that map
 A neural network basically consists of two phases: a forward pass and a backward pass, or backpropagation. In the forward pass, the network $f_\theta$ defines the time derivative of the state (i.e. slopes), and a numerical ODE solver integrates it forward in time. Starting from an initial state $\mathbf{u}(t_k)$, the solver evaluates $f_\theta$ at one or more points per step (once for Euler, four times for RK4) and advances the state by a step size $h$, for example the Euler update $\mathbf{u}(t_{k+1}) = \mathbf{u}(t_k) + h\, f_\theta(\mathbf{u}(t_k))$. Repeating this over the training interval yields the predicted trajectory $\hat{\mathbf{u}}(t)$ at the observation times.
 
 
-The predicted trajectory $\hat{\mathbf{u}}(t_k)$ is compared with the observed data $\mathbf{u}_k$ using the mean squared error,  along with a penalty term (L2 regularization)
+The predicted trajectory $\hat{\mathbf{u}}(t_k)$ is compared with the observed data $\mathbf{u}_k$ using the mean squared error,  along with a penalty term (L2 regularization) with $\lambda =0.00005$
 
 
 \begin{equation}
@@ -287,7 +287,33 @@ in the $x$--$y$ plane at $z=25$.  Both DOPRI5 and Euler approximate the actual v
     \label{fig:butterfly_euler_training}
 \end{figure}
 
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{report/figures/dopri5_lorenz_butterfly_test.png}
+    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations,
+obtained using the ODE neural network with the DOPRI5 ODE solver. Testing process using noise-free
+data.}
+    \label{fig:butterfly_dopri_tes}
+\end{figure}
+
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{report/figures/dopri5_lorenz_butterfly_training.png}
+    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the DOPRI5 ODE solver. Training process using noise-free data.}
+    \label{fig:butterfly_dopri_training}
+\end{figure}
+
+
+
+
+
 The butterfly effect is a property of chaotic systems, reflecting their dependence on initial conditions. In our study, by implementing a neural ODE with an Euler ODE solver, we can observe a certain similarity between the predicted and actual trajectories during the training process. As can be seen in Figure ~\ref{fig:forecast-overlays}, the trajectories predicted by the neural network align quite well within each segment but subsequently diverge. This explains the distorted shape of the two wings in Figure ~\ref{fig:butterfly_euler_training}.  During the training process as seen in Figures ~\ref{fig:forecast-overlays} and  \ref{fig:butterfly_euler_training} the neural ODE learns the system's dynamics reasonably well. In the testing phase, although the two "wings" are visible in Figure ~\ref{fig:butterfly_euler_test}, their shape is highly distorted. This indicates that while the model performs well in its predictions, it only does so over a very short time span, after which it diverges. Since the system is sensitive to initial conditions, prediction errors are magnified at each step.
+
+Another example of the Lorenz attractor, obtained using  the neural ODE with the DOPRI5 solver, is shown in Figures ~\ref{fig:butterfly_dopri_training} and \ref{fig:butterfly_dopri_tes}. These figures illustrate how the neural network effectively learns the system's dynamics during the training process. However, it should be noted that the performance of the DOPRI5 solver during training is poor compared to the Euler method; this is reflected in the poor performance when predicting trajectories during the testing phase ( Figure ~\ref{fig:butterfly_dopri_tes}). 
+
+
+
 
 
 
