@@ -274,20 +274,24 @@ in the $x$--$y$ plane at $z=25$.
 
 
 
-\begin{figure}[]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.6\textwidth]{report/figures/lorenz_butterfly_test.png}
     \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Testing process }
-    \label{fig:butterfly_euler_tes}
+    \label{fig:butterfly_euler_test}
 \end{figure}
 
 
-\begin{figure}[]
+\begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.6\textwidth]{report/figures/lorenz_butterfly_training.png}
     \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Training process}
     \label{fig:butterfly_euler_training}
 \end{figure}
+
+The butterfly effect is a property of chaotic systems, reflecting their dependence on initial conditions. In our study, by implementing a neural ODE with an Euler ODE solver, we can observe a certain similarity between the predicted and actual trajectories during the training process. As can be seen in Figure ~\ref{fig:forecast-overlays}, the trajectories predicted by the neural network align quite well within each segment but subsequently diverge. This explains the distorted shape of the two wings in Figure ~\ref{fig:butterfly_euler_training}. 
+
+
 
 
 
