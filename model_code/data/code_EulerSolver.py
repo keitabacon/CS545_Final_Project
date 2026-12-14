@@ -4,12 +4,10 @@
 ## Load libraries
 
 import numpy as np
-
 import pandas as pd
-
 import matplotlib.pyplot as plt
-
 from plotting_exports import save_plotting_data
+from mpl_toolkits.mplot3d import Axes3D  
 
 
 ## Description: This is the code for a neural ODE, using Euler for integration and Adam as the optimizer.
@@ -22,7 +20,7 @@ H = 40   # neurons
 #################################################
 ## Load data
 
-data_dir = "model_code/data"
+data_dir = "C:/Users/ajiqu/OneDrive/Documents/PSU2026/Fall2026/ML/Final_project_ml/CS545_Final_Project/model_code/data"
 
 
 df = pd.read_csv(f"{data_dir}/lorenz_data_pure.csv") ## lorenz_data_pure is data without noise
@@ -204,7 +202,7 @@ def weight_penalty(p):
 
 
 # Here we define the total loss function
-def loss(p, L=L, wd=1e-5): ## parameters, ## Euler steps, weight decay hyperparameter
+def loss(p, L, wd=1e-5): ## parameters, ## Euler steps, weight decay hyperparameter
 
     Z = forward(p, p["x0"], L)  # (L+1, 74, 3)
 
@@ -216,7 +214,7 @@ def loss(p, L=L, wd=1e-5): ## parameters, ## Euler steps, weight decay hyperpara
 ########################################################
 ## The backward pass
 
-def loss_and_grads(p, L=L, wd=1e-5):
+def loss_and_grads(p, L, wd=1e-5):
 
     # The forward pass: trajectories and loss
     Z = forward(p, p["x0"], L)   # (L+1, n, d) ##
@@ -324,11 +322,20 @@ list_loss = [] ## It is a list that contains the error at each iteration
 
 for it in range(1, 3001): ## 3000 iterations
 
-    loss, g = loss_and_grads(p) ## Call the function for the backward pass
+    loss, g = loss_and_grads(p, L) ## Call the function for the backward pass
 
     list_loss.append(loss)
 
     adam_step(p, g, m, v, it) ## update the parameters
+
+
+###########################
+## Join segments (used ofr plotting)
+
+def join_segments(W, J): ## Drop reapeated last data point for each segment
+    
+    body = W[:J, :-1].reshape(-1, d)         
+    return np.vstack([body, W[J - 1, -1]])    
 
 
 
@@ -364,8 +371,8 @@ save_plotting_data(
 plt.figure(figsize=(8, 4.5))
 
 for i, name in enumerate(["x", "y", "z"]):
-    plt.plot(t, Xte[j, :, i], "k--", label="truth" if i == 0 else None)
-    plt.plot(t, pred[j, :, i], f"C{i}", label=f"prediction {name}")
+    plt.plot(t, Xte[j, :, i], "k--", label="True" if i == 0 else None)
+    plt.plot(t, pred[j, :, i], f"C{i}", label=f"Predicted {name}")
 plt.xlabel(" Time")
 plt.title(f"Test segment #{j}")
 plt.legend()
@@ -374,11 +381,45 @@ plt.savefig("lorenz_evaluation.png", dpi=130)
 plt.close()
 
 
+######################################
+# Lorenz butterfly attractor for the test  data
+
+
+######################################
+## Join the first J segments into one continuous trajectory
+
+
+J = 20     ## Refers to the number of segments ot join
+
+truth_J = join_segments(Xtr, J)   
+pred_J  = join_segments(pred, J)  
+
+######################################
+## 3D butterfly over the same segments
+
+fig = plt.figure(figsize=(13, 6))
+for n, (traj, title, col) in enumerate([(truth_J, " Data (True)", "k"),
+                                        (pred_J, "Neural ODE prediction (testing process)", "C0")]):
+    ax = fig.add_subplot(1, 2, n + 1, projection="3d")
+    ax.plot(traj[:, 0], traj[:, 1], traj[:, 2], color=col, lw=0.6)
+    ax.set_xlim(truth_J[:, 0].min(), truth_J[:, 0].max())
+    ax.set_ylim(truth_J[:, 1].min(), truth_J[:, 1].max())
+    ax.set_zlim(truth_J[:, 2].min(), truth_J[:, 2].max())
+    ax.set_xlabel("x"); 
+    ax.set_ylabel("y"); 
+    ax.set_zlabel("z")
+    ax.set_title(title)
+    ax.view_init(elev=25, azim=-60)
+
+plt.tight_layout()
+
+plt.savefig("lorenz_butterfly_test.png", dpi=130)
+plt.close()
+
 
 #########################################
 
 ## Plot for one training segment
-
 
 pred_val = forward(p, p["x0"], L) ## start from the learned initial state X0
 
@@ -397,8 +438,8 @@ t = np.arange(L + 1) * h
 plt.figure(figsize=(8, 4.5))
 
 for i, name in enumerate(["x", "y", "z"]):
-    plt.plot(t, Xtr[j, :, i], "k--", label="truth" if i == 0 else None)
-    plt.plot(t, pred[j, :, i], f"C{i}", label=f"prediction {name}")
+    plt.plot(t, Xtr[j, :, i], "k--", label="True" if i == 0 else None)
+    plt.plot(t, pred[j, :, i], f"C{i}", label=f"Predicted {name}")
 plt.xlabel(" Time")
 plt.title(f"Training segment #{j}")
 plt.legend()
@@ -408,6 +449,39 @@ plt.close()
 
 
 
+######################################
+# Lorenz butterfly attractor for the training data
+
+
+######################################
+## Join the first J segments into one continuous trajectory
+
+J = 79     ## Refers to the number of segments ot join
+
+truth_J = join_segments(Xtr, J)  
+pred_J  = join_segments(pred, J)   
+
+######################################
+## 3D butterfly over the same segments
+
+fig = plt.figure(figsize=(13, 6))
+for n, (traj, title, col) in enumerate([(truth_J, "Training data (True)", "k"),
+                                        (pred_J, "Neural ODE prediction (training process)", "C0")]):
+    ax = fig.add_subplot(1, 2, n + 1, projection="3d")
+    ax.plot(traj[:, 0], traj[:, 1], traj[:, 2], color=col, lw=0.6)
+    ax.set_xlim(truth_J[:, 0].min(), truth_J[:, 0].max())
+    ax.set_ylim(truth_J[:, 1].min(), truth_J[:, 1].max())
+    ax.set_zlim(truth_J[:, 2].min(), truth_J[:, 2].max())
+    ax.set_xlabel("x"); 
+    ax.set_ylabel("y"); 
+    ax.set_zlabel("z")
+    ax.set_title(title)
+    ax.view_init(elev=25, azim=-60)
+
+plt.tight_layout()
+
+plt.savefig("lorenz_butterfly_training.png", dpi=130)
+plt.close()
 
 
 
