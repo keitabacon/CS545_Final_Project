@@ -21,7 +21,7 @@ jl.seval("using OrdinaryDiffEqLowOrderRK: RK4, DP5; using OrdinaryDiffEqAdamsBas
 H = 40
 
 #timestep
-dt = 0.01
+h = 0.01
 
 #load in data
 DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -94,7 +94,7 @@ def aug_dynamics(daug, aug_state_vector, p, t):
     for i in range(N): #Julia in-place needs this format.
         daug[i] = daug_vector[i]
 
-def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
+def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver, adapt = False):
     """
     Carries out reverse-mode derivative of an ODE initial value problem (Algorithm 1, Chen 2018)
 
@@ -111,7 +111,7 @@ def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
     s0 = unpack_aug_state(final_state, dL_dutf, (np.zeros_like(input_weights), np.zeros_like(input_bias), np.zeros_like(hidden_weights), np.zeros_like(hidden_bias)))
     tspan = (tf, t0) #want to **backward** solve, not forward solve
     backsolve_prob = ode.ODEProblem(aug_dynamics, s0, tspan, p)
-    backsolve_sol = ode.solve(backsolve_prob, solver)
+    backsolve_sol = ode.solve(backsolve_prob, solver, dt = h, adaptive = adapt, save_everystep = False, save_start = False)
     backsolve_array = np.asarray(ode.transpose(ode.stack(backsolve_sol.u)))
     aug_state_0 = backsolve_array[-1, :] #get state at t0
     ___, dL_dut0, dL_dp = pack_aug_state(aug_state_0)
@@ -119,7 +119,7 @@ def reverse_mode_derivative(p, t0, tf, final_state, dL_dutf, solver):
 
 def loss(pred_traj_ts, compared_data, input_weights, hidden_weights):
     N = np.shape(pred_traj_ts)[0] #number of time steps to compare
-    L = np.sum([np.linalg.norm(pred_traj_ts[i, 1:] - compared_data[i, 1:])**2 for i in range(N)]) / N + np.linalg.norm(input_weights) ** 2 + np.linalg.norm(hidden_weights) ** 2
+    L = np.sum([np.linalg.norm(pred_traj_ts[i, 1:] - compared_data[i, 1:])**2 for i in range(N)]) / N + 0.00005 * (np.linalg.norm(input_weights) ** 2 + np.linalg.norm(hidden_weights) ** 2)
     return L
 
 def ode_sol_to_df(ode_sol):
@@ -139,7 +139,7 @@ def adam_optimizer(weights, past_m, past_v, dL_dp, it, alpha = 0.01, beta_1 = 0.
     return updated_weights, m, v
 
 
-def train_neural_ODE(data, t0, tf, solver, max_epochs):
+def train_neural_ODE(data, t0, tf, solver, max_epochs, adapt = False):
     #initialize neural net weights and biases. sample from Unif(-0.5, 0.5) distribution
     input_weights = np.random.random_sample((H, 4)) - 0.5
     input_bias = np.random.random_sample(H) - 0.5 
@@ -185,7 +185,7 @@ def train_neural_ODE(data, t0, tf, solver, max_epochs):
         #forward pass
         p = (input_weights, input_bias, hidden_weights, hidden_bias)
         forward_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p)
-        forward_sol = ode.solve(forward_ODEProblem, solver, saveat = dt)
+        forward_sol = ode.solve(forward_ODEProblem, solver, dt = h, adaptive = adapt, saveat = h)
         pred_traj_ts = ode_sol_to_df(forward_sol).to_numpy()
         
         #compute loss
@@ -204,15 +204,15 @@ def train_neural_ODE(data, t0, tf, solver, max_epochs):
             current_final_state  = pred_traj_ts[tf_index, 1:]
             current_tf = forward_sol.t[tf_index]
             current_t0 = forward_sol.t[t0_index]
-            dL_dutf_update, dL_dp_update = reverse_mode_derivative(p, current_t0, current_tf, current_final_state, current_dL_dutf, solver)
+            dL_dutf_update, dL_dp_update = reverse_mode_derivative(p, current_t0, current_tf, current_final_state, current_dL_dutf, solver, adapt = adapt)
             local_loss_grad = (2/N) * (pred_traj_ts[t0_index, 1:] - train_data_normalized[t0_index, 1:])
             current_dL_dutf = local_loss_grad + dL_dutf_update
             dL_dp = tuple(g + g_up for g, g_up in zip(dL_dp, dL_dp_update))
         dL_dinput_weights, dL_dinput_bias, dL_dhidden_weights, dL_dhidden_bias = dL_dp
 
         #adding analytic weight portions of derivative
-        dL_dinput_weights += 2 * input_weights 
-        dL_dhidden_weights += 2 * hidden_weights 
+        dL_dinput_weights += 0.0001 * input_weights 
+        dL_dhidden_weights += 0.0001 * hidden_weights 
 
         #weight and bias updates
         input_weights, input_weights_m, input_weights_v = adam_optimizer(input_weights, input_weights_m, input_weights_v, dL_dinput_weights, epoch + 1)
@@ -227,14 +227,14 @@ def train_neural_ODE(data, t0, tf, solver, max_epochs):
     hidden_bias_final = hidden_bias
     p_final = (input_weights_final, input_bias_final, hidden_weights_final, hidden_bias_final)
     final_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p_final)
-    final_sol = ode.solve(final_ODEProblem, solver, saveat = dt)
+    final_sol = ode.solve(final_ODEProblem, solver, dt = h, adaptive = adapt, saveat = h)
     final_ts = ode_sol_to_df(final_sol)
     final_ts[["x", "y", "z"]] = final_ts[["x", "y", "z"]] * sigma_data + mu_data #denormalize final solution
     print(f"Converged in {epoch + 1} epochs.")
 
     return losses, final_ts, p_final
 
-def test_neural_ODE(data, t0, tf, p_final, solver):
+def test_neural_ODE(data, t0, tf, p_final, solver, adapt = False):
     #normalize test data
     test_data = data.loc[(data.t >= t0) & (data.t <= tf)].to_numpy()
     mu_data = data[:, 1:].to_numpy().mean(axis = 0)
@@ -245,7 +245,7 @@ def test_neural_ODE(data, t0, tf, p_final, solver):
     u0 = test_data_normalized[0, 1:]
     tspan = (t0, tf)
     test_ODEProblem = ode.ODEProblem(f_neural_ip, u0, tspan, p_final)
-    test_sol = ode.solve(test_ODEProblem, solver, saveat = dt)
+    test_sol = ode.solve(test_ODEProblem, solver, dt = h, adaptive = adapt, saveat = h)
     test_sol_df = ode_sol_to_df(test_sol)
     test_sol_df[["x", "y", "z"]] = test_sol_df[["x", "y", "z"]] * sigma_data + mu_data
 
@@ -294,7 +294,7 @@ print(f"ode45 Losses: {DP5_losses}\n")
 plot_segment_trajectories(DP5_ts, 5.0, 6.0)
 
 #test implementation for implicit Adams
-Adams_losses, Adams_ts, Adams_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("VCAB4()"), 500)
+Adams_losses, Adams_ts, Adams_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("VCAB4()"), 500, adapt = True)
 save_results("adams", Adams_losses, Adams_ts)
 print(f"Adams Losses: {Adams_losses}\n")
 plot_segment_trajectories(Adams_ts, 5.0, 6.0)
