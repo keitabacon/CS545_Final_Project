@@ -270,6 +270,27 @@ given by the Lorenz equations on this z level. The comparison includes
 points outside the observed trajectory and is limited to direction
 in the $x$--$y$ plane at $z=25$.
 
+\subsection{The butterfly effect}
+
+
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.6\textwidth]{report/figures/lorenz_butterfly_test.png}
+    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Testing process }
+    \label{fig:butterfly_euler_tes}
+\end{figure}
+
+
+\begin{figure}[]
+    \centering
+    \includegraphics[width=0.6\textwidth]{report/figures/lorenz_butterfly_training.png}
+    \caption{Graphs showing the solution to the Lorenz chaotic system of differential equations, obtained using the ODE neural network with the Euler ODE solver. Training process}
+    \label{fig:butterfly_euler_training}
+\end{figure}
+
+
+
 \section{Conclusion}
 
 The Euler and Dopri5 ODE solvers offer the best performance in terms of describing the system's underlying dynamics. Both solvers align quite well at the beginning of each window, though they subsequently diverge (see Figure ~\ref{fig:forecast-overlays}). On the other hand, the Adam model showed the best performance across all the different noise levels, in terms of a low RMSE value (see Figure ~\ref{fig:forecast-rmse}).
