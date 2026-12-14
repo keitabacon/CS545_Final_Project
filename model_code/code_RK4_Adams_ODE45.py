@@ -4,6 +4,8 @@
 # before running this script.
 ####
 
+from pathlib import Path
+
 import autograd.numpy as np
 from diffeqpy import ode
 import pandas as pd
@@ -22,10 +24,11 @@ H = 40
 dt = 0.01
 
 #load in data
-pure_df = pd.read_csv("data/lorenz_data_pure.csv") #dataset without noise
+DATA_DIR = Path(__file__).resolve().parent / "data"
+pure_df = pd.read_csv(DATA_DIR / "lorenz_data_pure.csv") #dataset without noise
 noisy_dfs = []
 for i in range(0,2):
-    noisy_dfs.append(pd.read_csv(f"data/lorenz_data_noise_{i}.csv"))
+    noisy_dfs.append(pd.read_csv(DATA_DIR / f"lorenz_data_noise_{i}.csv"))
 
 def sigmoid(v):
     return 1/(1 + np.exp(-v))
@@ -74,9 +77,9 @@ def unpack_aug_state(state_var, loss_grad, p):
 def pack_aug_state(aug_state_vector):
     state_var = aug_state_vector[0:3]
     loss_grad = aug_state_vector[3:6]
-    input_weights = np.vstack((aug_state_vector[(6 + i * 4):(6 + (i + 1) * 4)] for i in range(H)))
+    input_weights = np.vstack([aug_state_vector[(6 + i * 4):(6 + (i + 1) * 4)] for i in range(H)])
     input_bias = aug_state_vector[(6+4*H):(6+5*H)]
-    hidden_weights = np.vstack((aug_state_vector[(6 + H * 5 + i * H):(6 + H * 5 + (i + 1) * H)] for i in range(3)))
+    hidden_weights = np.vstack([aug_state_vector[(6 + H * 5 + i * H):(6 + H * 5 + (i + 1) * H)] for i in range(3)])
     hidden_bias = aug_state_vector[-3:]
     p = (input_weights, input_bias, hidden_weights, hidden_bias)
     return state_var, loss_grad, p
@@ -268,21 +271,31 @@ def plot_segment_trajectories(pred_ts, t0, tf):
     ax.legend()
     fig.show()
 
+def save_results(solver, losses, trajectory):
+    output = DATA_DIR / "csv"
+    output.mkdir(exist_ok=True)
+    history = pd.DataFrame({"epoch": range(1, len(losses) + 1), "loss": losses})
+    history.to_csv(output / f"lorenz_losses_{solver}_pure.csv", index=False)
+    trajectory.to_csv(output / f"lorenz_trajectory_{solver}_pure.csv", index=False)
+    print(f"Saved {solver} losses and trajectory to {output}")
+
+
 #test implementation for RK4
 
 RK4_losses, RK4_ts, RK4_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("RK4()"), 500)
+save_results("rk4", RK4_losses, RK4_ts)
 print(f"RK4 Losses: {RK4_losses}\n")
 plot_segment_trajectories(RK4_ts, 5.0, 6.0)
-plt.show()
 
 #test implementation for DP5 (ODE45)
 DP5_losses, DP5_ts, DP5_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("DP5()"), 500)
+save_results("dp5", DP5_losses, DP5_ts)
 print(f"ode45 Losses: {DP5_losses}\n")
 plot_segment_trajectories(DP5_ts, 5.0, 6.0)
-plt.show()
 
 #test implementation for implicit Adams
 Adams_losses, Adams_ts, Adams_weights = train_neural_ODE(pure_df, 5.0, 6.0, jl.seval("VCAB4()"), 500)
+save_results("adams", Adams_losses, Adams_ts)
 print(f"Adams Losses: {Adams_losses}\n")
 plot_segment_trajectories(Adams_ts, 5.0, 6.0)
 plt.show()
