@@ -24,12 +24,18 @@
 \maketitle
 
 \section{Roles and GH Contributions}
+
 \begin{itemize}
-    \item Paulino Pecher: Neural ODE Euler and DOPRI5 implementation, and Methodology section.
-    \item Ashlynn Pilger: Data generation, Neural ODE RK4, Adams, ODE45 implementation with \texttt{diffeqpy} (Julia backend), and Introduction section.
-    \item Keita Bacon: Data generation, Graphs and plots, Results section.
+    \item \textbf{Paulino A. Pecher:} Implementation of the code for ODE neural networks; drafting the methodology and a portion of the results.
+    \item \textbf{Ashlynn Pilger:}  ODE solver implementation, and Introduction section.
+    \item \textbf{Keita Bacon:} Data generation, Graphs and plots, Results section.
 \end{itemize}
-\noindent Github Repository: \url{https://github.com/keitabacon/CS545_Final_Project}
+
+
+
+
+
+Github Repository: \url{https://github.com/keitabacon/CS545_Final_Project}
 
 \section{Introduction}
 Often it can be difficult, if not impossible, to find an analytic form for the vector field $\mathbf{f}$ of a dynamical system $\dot{\mathbf{x}}=\mathbf{f}(t,\mathbf{x})$ of coupled ordinary differential equations (ODEs) that represents a complex phenomenon to suitable precision. This becomes more challenging when the underlying system is chaotic and/or when the data is noisy, which is often the case if our desire is to model a real-world complex system. Therefore, in the last few years, there have been multiple algorithms developed to learn the vector field of the underlying dynamical system hidden in an observed time series. The method we will focus on in this paper is the method of Neural ODEs, introduced in 2018 by \citeauthor{chen2026neuralordinarydifferentialequations}
